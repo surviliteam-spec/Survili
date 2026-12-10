@@ -209,23 +209,46 @@
                     <button type="button" onclick="toggleAddCatalogForm()" class="px-4 py-2 rounded-xl glass-panel border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10 text-xs font-bold inline-flex items-center gap-2 transition-all cursor-pointer">
                         <i class="fa-solid fa-plus"></i> <span data-i18n="catalog-add-btn">პროდუქტის / პარტნიორი ლინკის დამატება</span>
                     </button>
+                    <button type="button" onclick="toggleCategoryManager()" class="px-4 py-2 rounded-xl glass-panel border border-brand-accent/40 text-white hover:bg-brand-accent/20 text-xs font-bold inline-flex items-center gap-2 transition-all cursor-pointer">
+                        <i class="fa-solid fa-folder-plus text-brand-gold"></i> <span>კატეგორიის შექმნა</span>
+                    </button>
                     <button type="button" onclick="exitAdminMode()" class="px-3 py-2 rounded-xl glass-panel border border-red-500/30 text-red-300 hover:bg-red-500/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-lock"></i> <span>ადმინის გამორთვა</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Add Catalog Item Form (Owner Only) -->
-            <div id="addCatalogFormWrapper" class="hidden max-w-2xl mx-auto glass-panel p-5 sm:p-6 rounded-2xl border border-brand-gold/30 mb-8">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm sm:text-base font-bold text-brand-gold flex items-center gap-2">
-                        <i class="fa-solid fa-link"></i> <span data-i18n="catalog-form-title">ახალი ნივთის დამატება კატალოგში</span>
+            <!-- Category Manager Panel (Owner Only) -->
+            <div id="categoryManagerWrapper" class="hidden max-w-xl mx-auto glass-panel p-4 sm:p-5 rounded-2xl border border-brand-accent/30 mb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-brand-gold flex items-center gap-2">
+                        <i class="fa-solid fa-tags"></i> <span>ახალი კატეგორიის შექმნა</span>
                     </h3>
-                    <button type="button" onclick="toggleAddCatalogForm()" class="text-gray-400 hover:text-white cursor-pointer">
+                    <button type="button" onclick="toggleCategoryManager()" class="text-gray-400 hover:text-white cursor-pointer">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
-                <form id="addCatalogItemForm" onsubmit="handleAddCatalogItem(event)" class="space-y-3 text-xs">
+                <form onsubmit="handleAddCategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <input type="text" id="newCatNameKa" required placeholder="სახელი (ქართულად)" class="glass-input p-2.5 rounded-xl">
+                    <input type="text" id="newCatNameEn" placeholder="Name (English)" class="glass-input p-2.5 rounded-xl">
+                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-gold to-yellow-500 text-black font-bold cursor-pointer">
+                        დამატება
+                    </button>
+                </form>
+            </div>
+
+            <!-- Add / Edit Catalog Item Form (Owner Only) -->
+            <div id="addCatalogFormWrapper" class="hidden max-w-2xl mx-auto glass-panel p-5 sm:p-6 rounded-2xl border border-brand-gold/30 mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="catalogFormHeading" class="text-sm sm:text-base font-bold text-brand-gold flex items-center gap-2">
+                        <i class="fa-solid fa-link"></i> <span data-i18n="catalog-form-title">ახალი ნივთის დამატება კატალოგში</span>
+                    </h3>
+                    <button type="button" onclick="closeAddCatalogForm()" class="text-gray-400 hover:text-white cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form id="addCatalogItemForm" onsubmit="handleSaveCatalogItem(event)" class="space-y-3 text-xs">
+                    <input type="hidden" id="editingItemId" value="">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-gray-300 mb-1" data-i18n="label-prod-name">პროდუქტის დასახელება *</label>
@@ -233,10 +256,7 @@
                         </div>
                         <div>
                             <label class="block text-gray-300 mb-1" data-i18n="label-prod-cat">კატეგორია</label>
-                            <select id="newProdCat" class="w-full glass-input p-2.5 rounded-xl">
-                                <option value="tech">ტექნიკა & გაჯეტები</option>
-                                <option value="experience">შთაბეჭდილებები & სპა</option>
-                            </select>
+                            <select id="newProdCat" class="w-full glass-input p-2.5 rounded-xl"></select>
                         </div>
                     </div>
 
@@ -266,18 +286,14 @@
                     </div>
 
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" onclick="toggleAddCatalogForm()" class="px-4 py-2 rounded-xl glass-panel text-gray-300 hover:text-white cursor-pointer" data-i18n="btn-cancel">გაუქმება</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold cursor-pointer" data-i18n="btn-save-product">კატალოგში დამატება</button>
+                        <button type="button" onclick="closeAddCatalogForm()" class="px-4 py-2 rounded-xl glass-panel text-gray-300 hover:text-white cursor-pointer" data-i18n="btn-cancel">გაუქმება</button>
+                        <button type="submit" id="catalogSaveBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold cursor-pointer" data-i18n="btn-save-product">კატალოგში დამატება</button>
                     </div>
                 </form>
             </div>
 
             <!-- Categories Filter -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 sm:mb-10">
-                <button type="button" onclick="filterCatalog('all')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-brand-gold border border-brand-gold/30 hover:bg-brand-gold/20 transition-all cursor-pointer" data-i18n="cat-all">ყველა</button>
-                <button type="button" onclick="filterCatalog('tech')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all cursor-pointer" data-i18n="cat-tech">ტექნიკა & გაჯეტები</button>
-                <button type="button" onclick="filterCatalog('experience')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all cursor-pointer" data-i18n="cat-exp">შთაბეჭდილებები & სპა</button>
-            </div>
+            <div id="catalogFilters" class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 sm:mb-10"></div>
 
             <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
         </section>
@@ -343,7 +359,7 @@
             <h3 class="text-base sm:text-lg font-bold text-brand-gold mb-2 flex items-center gap-2">
                 <i class="fa-solid fa-shield-halved"></i> <span>ადმინისტრატორის შესვლა</span>
             </h3>
-            <p class="text-xs text-gray-300 mb-4">შეიყვანეთ ადმინის პაროლი კატალოგში პროდუქტების და ლინკების დასამატებლად:</p>
+            <p class="text-xs text-gray-300 mb-4">შეიყვანეთ ადმინის პაროლი კატალოგის რედაქტირების, კატეგორიების და პროდუქტების სამართავად:</p>
             <form onsubmit="verifyAdminPasscode(event)" class="space-y-3 text-xs">
                 <input type="password" id="adminPasscodeInput" required placeholder="ადმინის პაროლი" class="w-full glass-input p-2.5 rounded-xl">
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold cursor-pointer">
@@ -482,6 +498,8 @@
         const SUPABASE_URL = "https://ktvoacxzsikryqfchxlp.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_M0fzaFeUQrfCBf2ymQlBZg_Y0DFyrfO";
         const ADMIN_PASSCODE = "survili2026";
+        const STORAGE_CATALOG_KEY = "survili_catalog_items_v1";
+        const STORAGE_CATEGORIES_KEY = "survili_catalog_categories_v1";
 
         let dbClient = null;
         try {
@@ -507,6 +525,7 @@
                 "catalog-desc": "აირჩიე კატეგორია და დაამატე იდეები შენს სურვილების სიაში",
                 "catalog-add-btn": "პროდუქტის / პარტნიორი ლინკის დამატება",
                 "catalog-form-title": "ახალი ნივთის დამატება კატალოგში",
+                "catalog-edit-title": "ნივთის რედაქტირება",
                 "label-prod-name": "პროდუქტის დასახელება *",
                 "label-prod-cat": "კატეგორია",
                 "label-partner-url": "პარტნიორი მაღაზიის ლინკი (თუ აქვთ საიტზე)",
@@ -516,10 +535,9 @@
                 "label-prod-desc": "აღწერა",
                 "btn-cancel": "გაუქმება",
                 "btn-save-product": "კატალოგში დამატება",
+                "btn-update-product": "ცვლილებების შენახვა",
                 "partner-link-label": "მაღაზიის ლინკი",
                 "cat-all": "ყველა",
-                "cat-tech": "ტექნიკა & გაჯეტები",
-                "cat-exp": "შთაბეჭდილებები & სპა",
                 "santa-title": "გახდი სანტა შენი გუნდისთვის",
                 "santa-desc": "დაამატეთ მონაწილეები, გაანაწილეთ სანტები კონფიდენციალურად და ნახეთ მათი ინტერესები.",
                 "label-group": "ჯგუფის / კომპანიის დასახელება",
@@ -573,6 +591,7 @@
                 "catalog-desc": "Select a category and add ideas to your wishlist",
                 "catalog-add-btn": "Add Product / Partner Link",
                 "catalog-form-title": "Add New Item to Catalog",
+                "catalog-edit-title": "Edit Catalog Item",
                 "label-prod-name": "Product Name *",
                 "label-prod-cat": "Category",
                 "label-partner-url": "Partner Store Link (if available)",
@@ -582,10 +601,9 @@
                 "label-prod-desc": "Description",
                 "btn-cancel": "Cancel",
                 "btn-save-product": "Add to Catalog",
+                "btn-update-product": "Save Changes",
                 "partner-link-label": "Store Link",
                 "cat-all": "All",
-                "cat-tech": "Tech & Gadgets",
-                "cat-exp": "Experiences & Spa",
                 "santa-title": "Become Santa for Your Team",
                 "santa-desc": "Add participants, confidentially assign santas, and view their interests.",
                 "label-group": "Group / Company Name",
@@ -627,9 +645,104 @@
             }
         };
 
+        const defaultCategories = [
+            { id: "tech", nameKa: "ტექნიკა & გაჯეტები", nameEn: "Tech & Gadgets", custom: false },
+            { id: "experience", nameKa: "შთაბეჭდილებები & სპა", nameEn: "Experiences & Spa", custom: false }
+        ];
+
+        const defaultCatalogItems = [
+            {
+                id: 1,
+                nameKa: "ჭკვიანი საათი (Smartwatch)",
+                nameEn: "Smart Watch",
+                price: "150 ₾",
+                cat: "tech",
+                icon: "fa-clock",
+                url: "",
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+                descKa: "",
+                descEn: ""
+            },
+            {
+                id: 2,
+                nameKa: "უსადენო ყურსასმენები",
+                nameEn: "Wireless Earbuds",
+                price: "220 ₾",
+                cat: "tech",
+                icon: "fa-headphones",
+                url: "",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+                descKa: "",
+                descEn: ""
+            },
+            {
+                id: 3,
+                nameKa: "სპა და რელაქსაციის ვაუჩერი",
+                nameEn: "Spa Voucher",
+                price: "180 ₾",
+                cat: "experience",
+                icon: "fa-spa",
+                url: "",
+                image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80",
+                descKa: "",
+                descEn: ""
+            },
+            {
+                id: 4,
+                nameKa: "პარაპლანით ფრენა გუდაურში",
+                nameEn: "Paragliding Gudauri",
+                price: "300 ₾",
+                cat: "experience",
+                icon: "fa-plane",
+                url: "",
+                image: "https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=600&q=80",
+                descKa: "",
+                descEn: ""
+            }
+        ];
+
+        function loadStoredCategories() {
+            try {
+                const raw = localStorage.getItem(STORAGE_CATEGORIES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return defaultCategories.map(c => ({ ...c }));
+        }
+
+        function saveStoredCategories() {
+            try {
+                localStorage.setItem(STORAGE_CATEGORIES_KEY, JSON.stringify(categories));
+            } catch (e) {}
+        }
+
+        function loadStoredCatalog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_CATALOG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return defaultCatalogItems.map(i => ({ ...i }));
+        }
+
+        function saveStoredCatalog() {
+            try {
+                localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(catalogItems));
+            } catch (e) {}
+        }
+
+        let categories = loadStoredCategories();
+        let catalogItems = loadStoredCatalog();
         let currentLang = 'ka';
         let currentCategory = 'all';
         let authMode = 'login';
+        let wishlist = [];
+        let userInterests = [];
+        let currentUserSession = null;
 
         function isOwnerUnlocked() {
             return localStorage.getItem('survili_admin') === 'true';
@@ -658,6 +771,7 @@
                 localStorage.setItem('survili_admin', 'true');
                 closeAdminLoginModal();
                 syncOwnerCatalogVisibility();
+                renderCatalog(currentCategory);
             } else {
                 alert(currentLang === 'ka' ? 'არასწორი პაროლი!' : 'Invalid admin passcode!');
             }
@@ -669,6 +783,7 @@
                 history.replaceState(null, '', window.location.pathname + window.location.search);
             }
             syncOwnerCatalogVisibility();
+            renderCatalog(currentCategory);
         }
 
         function handleAdminHashCheck() {
@@ -686,14 +801,122 @@
         function syncOwnerCatalogVisibility() {
             const controls = document.getElementById('ownerCatalogControls');
             const formWrapper = document.getElementById('addCatalogFormWrapper');
+            const catWrapper = document.getElementById('categoryManagerWrapper');
             const unlocked = isOwnerUnlocked();
             if (controls) {
                 controls.classList.toggle('hidden', !unlocked);
                 controls.classList.toggle('flex', unlocked);
             }
-            if (!unlocked && formWrapper) {
-                formWrapper.classList.add('hidden');
+            if (!unlocked) {
+                if (formWrapper) formWrapper.classList.add('hidden');
+                if (catWrapper) catWrapper.classList.add('hidden');
             }
+        }
+
+        function toggleCategoryManager() {
+            if (!isOwnerUnlocked()) {
+                openAdminLoginModal();
+                return;
+            }
+            const catWrapper = document.getElementById('categoryManagerWrapper');
+            if (catWrapper) catWrapper.classList.toggle('hidden');
+        }
+
+        function handleAddCategory(e) {
+            e.preventDefault();
+            if (!isOwnerUnlocked()) return;
+            const kaInput = document.getElementById('newCatNameKa');
+            const enInput = document.getElementById('newCatNameEn');
+            const nameKa = kaInput ? kaInput.value.trim() : '';
+            const nameEn = (enInput && enInput.value.trim()) ? enInput.value.trim() : nameKa;
+            if (!nameKa) return;
+
+            const slugBase = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cat';
+            const id = `${slugBase}-${Date.now().toString().slice(-4)}`;
+
+            categories.push({ id, nameKa, nameEn, custom: true });
+            saveStoredCategories();
+            if (kaInput) kaInput.value = '';
+            if (enInput) enInput.value = '';
+            populateCategorySelect(id);
+            renderCategoryFilters();
+            if (document.getElementById('categoryManagerWrapper')) {
+                document.getElementById('categoryManagerWrapper').classList.add('hidden');
+            }
+        }
+
+        function deleteCustomCategory(catId) {
+            if (!isOwnerUnlocked()) return;
+            const cat = categories.find(c => c.id === catId);
+            if (!cat || !cat.custom) return;
+            const confirmMsg = currentLang === 'ka'
+                ? `წაიშალოს კატეგორია "${cat.nameKa}"? მასში არსებული ნივთები გადავა "ყველა"-ში.`
+                : `Delete category "${cat.nameEn}"? Its items will stay in "All".`;
+            if (!confirm(confirmMsg)) return;
+
+            categories = categories.filter(c => c.id !== catId);
+            catalogItems = catalogItems.map(item => item.cat === catId ? { ...item, cat: 'all' } : item);
+            if (currentCategory === catId) currentCategory = 'all';
+            saveStoredCategories();
+            saveStoredCatalog();
+            populateCategorySelect();
+            renderCategoryFilters();
+            renderCatalog(currentCategory);
+        }
+
+        function populateCategorySelect(selectedId = null) {
+            const select = document.getElementById('newProdCat');
+            if (!select) return;
+            select.innerHTML = '';
+            categories.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = currentLang === 'ka' ? c.nameKa : c.nameEn;
+                if (selectedId && c.id === selectedId) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('catalogFilters');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.onclick = () => filterCatalog('all');
+            allBtn.className = currentCategory === 'all'
+                ? "px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/15 transition-all cursor-pointer"
+                : "px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all cursor-pointer";
+            allBtn.textContent = translations[currentLang]['cat-all'];
+            container.appendChild(allBtn);
+
+            categories.forEach(cat => {
+                const isActive = currentCategory === cat.id;
+                const wrap = document.createElement('div');
+                wrap.className = "inline-flex items-center gap-1";
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => filterCatalog(cat.id);
+                btn.className = isActive
+                    ? "px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/15 transition-all cursor-pointer"
+                    : "px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all cursor-pointer";
+                btn.textContent = currentLang === 'ka' ? cat.nameKa : cat.nameEn;
+                wrap.appendChild(btn);
+
+                if (isOwnerUnlocked() && cat.custom) {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = currentLang === 'ka' ? 'კატეგორიის წაშლა' : 'Delete category';
+                    delBtn.onclick = () => deleteCustomCategory(cat.id);
+                    delBtn.className = "p-2 rounded-xl glass-panel text-red-400 hover:text-red-300 text-xs cursor-pointer";
+                    delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    wrap.appendChild(delBtn);
+                }
+
+                container.appendChild(wrap);
+            });
         }
 
         function toggleLanguage() {
@@ -701,7 +924,7 @@
             document.documentElement.lang = currentLang;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (key === 'btn-email-login' || key === 'btn-email-register') return;
+                if (key === 'btn-email-login' || key === 'btn-email-register' || key === 'btn-save-product' || key === 'btn-update-product' || key === 'catalog-form-title' || key === 'catalog-edit-title') return;
                 if (translations[currentLang][key]) {
                     el.innerHTML = translations[currentLang][key];
                 }
@@ -716,26 +939,22 @@
             if (submitBtn) {
                 submitBtn.innerText = translations[currentLang][authMode === 'register' ? 'btn-email-register' : 'btn-email-login'];
             }
+            const editingId = document.getElementById('editingItemId')?.value;
+            const saveBtn = document.getElementById('catalogSaveBtn');
+            if (saveBtn) {
+                saveBtn.innerText = translations[currentLang][editingId ? 'btn-update-product' : 'btn-save-product'];
+            }
             const langLabel = document.getElementById('langLabel');
             if (langLabel) {
                 langLabel.innerText = currentLang === 'ka' ? 'GE | EN' : 'EN | GE';
             }
+            populateCategorySelect(document.getElementById('newProdCat')?.value);
+            renderCategoryFilters();
             renderCatalog(currentCategory);
             renderWishlist();
             renderUserInterests();
             renderProfileWishlist();
         }
-
-        const catalogItems = [
-            { id: 1, nameKa: "ჭკვიანი საათი (Smartwatch)", nameEn: "Smart Watch", price: "150 ₾", cat: "tech", icon: "fa-clock", url: "", image: "", descKa: "", descEn: "" },
-            { id: 2, nameKa: "უსადენო ყურსასმენები", nameEn: "Wireless Earbuds", price: "220 ₾", cat: "tech", icon: "fa-headphones", url: "", image: "", descKa: "", descEn: "" },
-            { id: 3, nameKa: "სპა და რელაქსაციის ვაუჩერი", nameEn: "Spa Voucher", price: "180 ₾", cat: "experience", icon: "fa-spa", url: "", image: "", descKa: "", descEn: "" },
-            { id: 4, nameKa: "პარაპლანით ფრენა გუდაურში", nameEn: "Paragliding Gudauri", price: "300 ₾", cat: "experience", icon: "fa-plane", url: "", image: "", descKa: "", descEn: "" }
-        ];
-
-        let wishlist = [];
-        let userInterests = [];
-        let currentUserSession = null;
 
         function toggleAddCatalogForm() {
             if (!isOwnerUnlocked()) {
@@ -743,12 +962,88 @@
                 return;
             }
             const wrapper = document.getElementById('addCatalogFormWrapper');
-            if (wrapper) wrapper.classList.toggle('hidden');
+            if (!wrapper) return;
+            const isHidden = wrapper.classList.contains('hidden');
+            if (isHidden) {
+                resetCatalogFormForCreate();
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
         }
 
-        function handleAddCatalogItem(e) {
+        function closeAddCatalogForm() {
+            const wrapper = document.getElementById('addCatalogFormWrapper');
+            if (wrapper) wrapper.classList.add('hidden');
+            resetCatalogFormForCreate();
+        }
+
+        function resetCatalogFormForCreate() {
+            const form = document.getElementById('addCatalogItemForm');
+            if (form) form.reset();
+            const idInput = document.getElementById('editingItemId');
+            if (idInput) idInput.value = '';
+            populateCategorySelect(currentCategory !== 'all' ? currentCategory : categories[0]?.id);
+            const headingSpan = document.querySelector('#catalogFormHeading span');
+            if (headingSpan) headingSpan.textContent = translations[currentLang]['catalog-form-title'];
+            const saveBtn = document.getElementById('catalogSaveBtn');
+            if (saveBtn) saveBtn.textContent = translations[currentLang]['btn-save-product'];
+        }
+
+        function openEditCatalogItem(id) {
+            if (!isOwnerUnlocked()) {
+                openAdminLoginModal();
+                return;
+            }
+            const item = catalogItems.find(i => i.id === id);
+            if (!item) return;
+
+            const wrapper = document.getElementById('addCatalogFormWrapper');
+            if (wrapper) wrapper.classList.remove('hidden');
+
+            document.getElementById('editingItemId').value = String(item.id);
+            document.getElementById('newProdName').value = currentLang === 'ka' ? item.nameKa : item.nameEn;
+            populateCategorySelect(item.cat);
+            document.getElementById('newProdUrl').value = item.url || '';
+            document.getElementById('newProdPrice').value = item.price || '';
+            document.getElementById('newProdImage').value = item.image || '';
+            document.getElementById('newProdDesc').value = currentLang === 'ka' ? (item.descKa || '') : (item.descEn || '');
+
+            const headingSpan = document.querySelector('#catalogFormHeading span');
+            if (headingSpan) headingSpan.textContent = translations[currentLang]['catalog-edit-title'];
+            const saveBtn = document.getElementById('catalogSaveBtn');
+            if (saveBtn) saveBtn.textContent = translations[currentLang]['btn-update-product'];
+
+            wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function deleteCatalogItem(id) {
+            if (!isOwnerUnlocked()) {
+                openAdminLoginModal();
+                return;
+            }
+            const item = catalogItems.find(i => i.id === id);
+            const name = item ? (currentLang === 'ka' ? item.nameKa : item.nameEn) : '';
+            const msg = currentLang === 'ka'
+                ? `ნამდვილად გსურთ ნივთის "${name}" წაშლა კატალოგიდან?`
+                : `Are you sure you want to delete "${name}" from the catalog?`;
+            if (!confirm(msg)) return;
+
+            catalogItems = catalogItems.filter(i => i.id !== id);
+            wishlist = wishlist.filter(w => w.id !== id);
+            saveStoredCatalog();
+            updateWishlistBadge();
+            renderCatalog(currentCategory);
+            renderWishlist();
+            renderProfileWishlist();
+            syncUserDataToSupabase();
+        }
+
+        function handleSaveCatalogItem(e) {
             e.preventDefault();
             if (!isOwnerUnlocked()) return;
+
+            const editIdRaw = document.getElementById('editingItemId').value;
             const nameInput = document.getElementById('newProdName').value.trim();
             const catInput = document.getElementById('newProdCat').value;
             const urlInput = document.getElementById('newProdUrl').value.trim();
@@ -758,23 +1053,43 @@
 
             if (!nameInput) return;
 
-            const newItem = {
-                id: Date.now(),
-                nameKa: nameInput,
-                nameEn: nameInput,
-                price: priceInput || (currentLang === 'ka' ? "ფასი შეთანხმებით" : "Price on request"),
-                cat: catInput,
-                icon: catInput === 'tech' ? "fa-microchip" : "fa-gift",
-                url: urlInput,
-                image: imageInput,
-                descKa: descInput,
-                descEn: descInput
-            };
+            if (editIdRaw) {
+                const editId = Number(editIdRaw);
+                catalogItems = catalogItems.map(item => {
+                    if (item.id !== editId) return item;
+                    return {
+                        ...item,
+                        nameKa: currentLang === 'ka' ? nameInput : item.nameKa,
+                        nameEn: currentLang === 'en' ? nameInput : (item.nameEn === item.nameKa ? nameInput : item.nameEn),
+                        price: priceInput || item.price,
+                        cat: catInput,
+                        url: urlInput,
+                        image: imageInput,
+                        descKa: currentLang === 'ka' ? descInput : item.descKa,
+                        descEn: currentLang === 'en' ? descInput : (item.descEn === item.descKa ? descInput : item.descEn)
+                    };
+                });
+            } else {
+                const newItem = {
+                    id: Date.now(),
+                    nameKa: nameInput,
+                    nameEn: nameInput,
+                    price: priceInput || (currentLang === 'ka' ? "ფასი შეთანხმებით" : "Price on request"),
+                    cat: catInput,
+                    icon: catInput === 'tech' ? "fa-microchip" : "fa-gift",
+                    url: urlInput,
+                    image: imageInput,
+                    descKa: descInput,
+                    descEn: descInput
+                };
+                catalogItems.push(newItem);
+            }
 
-            catalogItems.push(newItem);
-            document.getElementById('addCatalogItemForm').reset();
-            toggleAddCatalogForm();
+            saveStoredCatalog();
+            closeAddCatalogForm();
             renderCatalog(currentCategory);
+            renderWishlist();
+            renderProfileWishlist();
         }
 
         function renderCatalog(filter = currentCategory) {
@@ -784,6 +1099,7 @@
             grid.innerHTML = '';
             
             const items = filter === 'all' ? catalogItems : catalogItems.filter(i => i.cat === filter);
+            const owner = isOwnerUnlocked();
             
             items.forEach(item => {
                 const title = currentLang === 'ka' ? item.nameKa : item.nameEn;
@@ -791,12 +1107,12 @@
                 const inWishlist = wishlist.some(w => w.id === item.id);
 
                 const visualHtml = item.image
-                    ? `<img src="${item.image}" alt="${title}" class="w-full h-32 object-cover rounded-xl mb-3 border border-brand-accent/20" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    ? `<img src="${item.image}" alt="${title}" class="w-full h-36 object-cover rounded-xl mb-3 border border-brand-accent/20" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-accent/20 hidden items-center justify-center text-brand-gold text-lg sm:text-xl mb-3 sm:mb-4">
-                           <i class="fa-solid ${item.icon}"></i>
+                           <i class="fa-solid ${item.icon || 'fa-gift'}"></i>
                        </div>`
                     : `<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-accent/20 flex items-center justify-center text-brand-gold text-lg sm:text-xl mb-3 sm:mb-4">
-                           <i class="fa-solid ${item.icon}"></i>
+                           <i class="fa-solid ${item.icon || 'fa-gift'}"></i>
                        </div>`;
 
                 const linkHtml = item.url
@@ -807,6 +1123,17 @@
 
                 const descHtml = desc
                     ? `<p class="text-[11px] text-gray-300 mb-2 leading-relaxed">${desc}</p>`
+                    : '';
+
+                const adminActionsHtml = owner
+                    ? `<div class="grid grid-cols-2 gap-2 mt-2">
+                           <button type="button" onclick="openEditCatalogItem(${item.id})" class="py-2 rounded-xl glass-panel border border-brand-gold/30 text-brand-gold hover:bg-brand-gold/15 font-semibold text-[11px] transition-all cursor-pointer">
+                               <i class="fa-solid fa-pen mr-1"></i> ${currentLang === 'ka' ? 'რედაქტირება' : 'Edit'}
+                           </button>
+                           <button type="button" onclick="deleteCatalogItem(${item.id})" class="py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 hover:bg-red-500/25 font-semibold text-[11px] transition-all cursor-pointer">
+                               <i class="fa-solid fa-trash mr-1"></i> ${currentLang === 'ka' ? 'წაშლა' : 'Delete'}
+                           </button>
+                       </div>`
                     : '';
                 
                 const card = document.createElement('div');
@@ -819,15 +1146,20 @@
                         ${descHtml}
                         ${linkHtml}
                     </div>
-                    <button type="button" onclick="toggleWishlist(${item.id})" class="w-full mt-2 py-2.5 rounded-xl ${inWishlist ? 'bg-brand-gold text-black' : 'bg-brand-accent text-white'} font-semibold text-xs transition-all cursor-pointer">
-                        <i class="fa-solid fa-heart mr-1.5"></i> ${inWishlist ? (currentLang === 'ka' ? 'სიიდან ამოღება' : 'Remove') : (currentLang === 'ka' ? 'სურვილებში დამატება' : 'Add to Wishlist')}
-                    </button>
+                    <div>
+                        <button type="button" onclick="toggleWishlist(${item.id})" class="w-full mt-2 py-2.5 rounded-xl ${inWishlist ? 'bg-brand-gold text-black' : 'bg-brand-accent text-white'} font-semibold text-xs transition-all cursor-pointer">
+                            <i class="fa-solid fa-heart mr-1.5"></i> ${inWishlist ? (currentLang === 'ka' ? 'სიიდან ამოღება' : 'Remove') : (currentLang === 'ka' ? 'სურვილებში დამატება' : 'Add to Wishlist')}
+                        </button>
+                        ${adminActionsHtml}
+                    </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
         function filterCatalog(category) {
+            currentCategory = category;
+            renderCategoryFilters();
             renderCatalog(category);
         }
 
@@ -1467,6 +1799,8 @@
 
         function initApp() {
             handleAdminHashCheck();
+            populateCategorySelect();
+            renderCategoryFilters();
             renderCatalog('all');
             renderWishlist();
             updateWishlistBadge();

@@ -189,14 +189,14 @@
             <div class="text-center mb-8 sm:mb-12">
                 <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="catalog-title">საჩუქრების AI კატალოგი</h2>
                 <p class="text-gray-400 text-xs sm:text-sm" data-i18n="catalog-desc">აირჩიე კატეგორია და დაამატე იდეები შენს სურვილების სიაში</p>
-                <div class="mt-4">
+                <div id="ownerCatalogControls" class="mt-4 hidden">
                     <button type="button" onclick="toggleAddCatalogForm()" class="px-4 py-2 rounded-xl glass-panel border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10 text-xs font-bold inline-flex items-center gap-2 transition-all">
                         <i class="fa-solid fa-plus"></i> <span data-i18n="catalog-add-btn">პროდუქტის / პარტნიორი ლინკის დამატება</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Add Catalog Item Form (Partner Link OR Image + Price + Description) -->
+            <!-- Add Catalog Item Form (Owner Only) -->
             <div id="addCatalogFormWrapper" class="hidden max-w-2xl mx-auto glass-panel p-5 sm:p-6 rounded-2xl border border-brand-gold/30 mb-8">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm sm:text-base font-bold text-brand-gold flex items-center gap-2">
@@ -345,6 +345,37 @@
 
             <div id="authContainer" class="space-y-4">
                 <p class="text-xs text-gray-300" data-i18n="auth-desc">შედით სისტემაში თქვენი Google ანგარიშით, რათა მართოთ თქვენი ინტერესები და სურვილები:</p>
+
+                <!-- Auth Mode Switcher (Sign In / Register) -->
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-brand-bg/70 border border-brand-accent/20 text-xs">
+                    <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-brand-accent text-white font-bold transition-all" data-i18n="tab-login">შესვლა</button>
+                    <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-gray-300 hover:text-white font-semibold transition-all" data-i18n="tab-register">რეგისტრაცია</button>
+                </div>
+
+                <!-- Email & Password Form -->
+                <form id="emailAuthForm" onsubmit="handleEmailAuth(event)" class="space-y-2.5 text-xs">
+                    <div id="registerNameField" class="hidden">
+                        <label class="block text-gray-300 mb-1" data-i18n="label-full-name">სახელი და გვარი</label>
+                        <input type="text" id="authFullName" placeholder="მაგ: ნინო კობახიძე" class="w-full glass-input p-2.5 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-1" data-i18n="label-auth-email">ელ-ფოსტა</label>
+                        <input type="email" id="authEmail" required placeholder="name@example.com" class="w-full glass-input p-2.5 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 mb-1" data-i18n="label-auth-password">პაროლი</label>
+                        <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" class="w-full glass-input p-2.5 rounded-xl">
+                    </div>
+                    <button type="submit" id="emailAuthSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-gold to-yellow-500 text-black font-bold text-xs sm:text-sm shadow-lg hover:opacity-90 transition-all" data-i18n="btn-email-login">
+                        ელ-ფოსტით შესვლა
+                    </button>
+                </form>
+
+                <div class="relative flex items-center py-1">
+                    <div class="flex-grow border-t border-brand-accent/20"></div>
+                    <span class="mx-3 text-[11px] text-gray-400" data-i18n="auth-or">ან</span>
+                    <div class="flex-grow border-t border-brand-accent/20"></div>
+                </div>
                 
                 <button onclick="loginWithGoogle()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-3 shadow-lg hover:opacity-90 transition-all">
                     <i class="fa-brands fa-google text-white text-base"></i>
@@ -352,7 +383,7 @@
                 </button>
             </div>
 
-            <!-- Logged In Profile View -->
+            <!-- Logged In Profile View (User Page) -->
             <div id="userProfileView" class="space-y-5 hidden">
                 <div class="text-center">
                     <div class="w-16 h-16 rounded-full bg-brand-accent/20 mx-auto flex items-center justify-center text-brand-gold text-2xl border border-brand-accent/40 mb-2">
@@ -462,7 +493,15 @@
                 "ai-assistant": "AI ასისტენტი",
                 "ai-thinking": "AI ასისტენტი ფიქრობს...",
                 "modal-user-title": "ავტორიზაცია / პროფილი",
-                "auth-desc": "შედით სისტემაში თქვენი Google ანგარიშით, რათა მართოთ თქვენი ინტერესები:",
+                "auth-desc": "შედით სისტემაში თქვენი ანგარიშით, რათა მართოთ თქვენი ინტერესები:",
+                "tab-login": "შესვლა",
+                "tab-register": "რეგისტრაცია",
+                "label-full-name": "სახელი და გვარი",
+                "label-auth-email": "ელ-ფოსტა",
+                "label-auth-password": "პაროლი",
+                "btn-email-login": "ელ-ფოსტით შესვლა",
+                "btn-email-register": "რეგისტრაცია",
+                "auth-or": "ან",
                 "btn-google": "შესვლა Google-ით",
                 "btn-logout": "გასვლა სისტემიდან",
                 "wishlist-title": "ჩემი სურვილების სია",
@@ -520,7 +559,15 @@
                 "ai-assistant": "AI Assistant",
                 "ai-thinking": "AI Assistant is thinking...",
                 "modal-user-title": "Authorization / Profile",
-                "auth-desc": "Sign in with your Google account to manage your interests:",
+                "auth-desc": "Sign in with your account to manage your interests:",
+                "tab-login": "Sign In",
+                "tab-register": "Register",
+                "label-full-name": "Full Name",
+                "label-auth-email": "Email",
+                "label-auth-password": "Password",
+                "btn-email-login": "Sign in with Email",
+                "btn-email-register": "Create Account",
+                "auth-or": "OR",
                 "btn-google": "Sign in with Google",
                 "btn-logout": "Sign Out",
                 "wishlist-title": "My Wishlist",
@@ -535,10 +582,32 @@
         };
 
         let currentLang = 'ka';
+        let authMode = 'login';
+
+        function isOwnerMode() {
+            const hashAdmin = window.location.hash && window.location.hash.includes('admin');
+            const queryAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+            const storageAdmin = localStorage.getItem('survili_admin') === 'true';
+            return Boolean(hashAdmin || queryAdmin || storageAdmin);
+        }
+
+        function syncOwnerCatalogVisibility() {
+            const controls = document.getElementById('ownerCatalogControls');
+            const formWrapper = document.getElementById('addCatalogFormWrapper');
+            const owner = isOwnerMode();
+            if (controls) {
+                controls.classList.toggle('hidden', !owner);
+            }
+            if (!owner && formWrapper) {
+                formWrapper.classList.add('hidden');
+            }
+        }
+
         function toggleLanguage() {
             currentLang = currentLang === 'ka' ? 'en' : 'ka';
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
+                if (key === 'btn-email-login' || key === 'btn-email-register') return;
                 if (translations[currentLang][key]) {
                     el.innerHTML = translations[currentLang][key];
                 }
@@ -549,6 +618,10 @@
                     el.placeholder = translations[currentLang][key];
                 }
             });
+            const submitBtn = document.getElementById('emailAuthSubmitBtn');
+            if (submitBtn) {
+                submitBtn.innerText = translations[currentLang][authMode === 'register' ? 'btn-email-register' : 'btn-email-login'];
+            }
             document.getElementById('langLabel').innerText = currentLang === 'ka' ? 'GE | EN' : 'EN | GE';
             renderCatalog();
             renderWishlist();
@@ -568,12 +641,14 @@
         let currentUserSession = null;
 
         function toggleAddCatalogForm() {
+            if (!isOwnerMode()) return;
             const wrapper = document.getElementById('addCatalogFormWrapper');
             if (wrapper) wrapper.classList.toggle('hidden');
         }
 
         function handleAddCatalogItem(e) {
             e.preventDefault();
+            if (!isOwnerMode()) return;
             const nameInput = document.getElementById('newProdName').value.trim();
             const catInput = document.getElementById('newProdCat').value;
             const urlInput = document.getElementById('newProdUrl').value.trim();
@@ -837,6 +912,83 @@
         function openWishlistModal() { document.getElementById('wishlistModal').classList.remove('hidden'); }
         function closeWishlistModal() { document.getElementById('wishlistModal').classList.add('hidden'); }
 
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const loginBtn = document.getElementById('tabLoginBtn');
+            const regBtn = document.getElementById('tabRegisterBtn');
+            const nameField = document.getElementById('registerNameField');
+            const submitBtn = document.getElementById('emailAuthSubmitBtn');
+
+            if (mode === 'register') {
+                if (loginBtn) loginBtn.className = "py-2 rounded-lg text-gray-300 hover:text-white font-semibold transition-all";
+                if (regBtn) regBtn.className = "py-2 rounded-lg bg-brand-accent text-white font-bold transition-all";
+                if (nameField) nameField.classList.remove('hidden');
+                if (submitBtn) submitBtn.innerText = translations[currentLang]['btn-email-register'];
+            } else {
+                if (regBtn) regBtn.className = "py-2 rounded-lg text-gray-300 hover:text-white font-semibold transition-all";
+                if (loginBtn) loginBtn.className = "py-2 rounded-lg bg-brand-accent text-white font-bold transition-all";
+                if (nameField) nameField.classList.add('hidden');
+                if (submitBtn) submitBtn.innerText = translations[currentLang]['btn-email-login'];
+            }
+        }
+
+        async function handleEmailAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const fullNameInput = document.getElementById('authFullName');
+            const fullName = fullNameInput ? fullNameInput.value.trim() : '';
+
+            if (!email || !password) return;
+
+            if (dbClient) {
+                try {
+                    if (authMode === 'register') {
+                        const { data, error } = await dbClient.auth.signUp({
+                            email,
+                            password,
+                            options: { data: { full_name: fullName || email.split('@')[0] } }
+                        });
+                        if (error) {
+                            alert(error.message);
+                            return;
+                        }
+                        if (data && data.session) {
+                            await checkAuthSession();
+                            return;
+                        }
+                        alert(currentLang === 'ka' ? "რეგისტრაცია დასრულდა! გადაამოწმეთ ელ-ფოსტა ან შედით ანგარიშით." : "Registered! Check your email or sign in.");
+                        switchAuthTab('login');
+                        return;
+                    } else {
+                        const { data, error } = await dbClient.auth.signInWithPassword({ email, password });
+                        if (error) {
+                            alert(error.message);
+                            return;
+                        }
+                        if (data && data.session) {
+                            await checkAuthSession();
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.warn("Supabase email auth fallback:", err);
+                }
+            }
+
+            // Local fallback user session if Supabase auth is not active
+            const localSession = {
+                user: {
+                    id: 'local-' + btoa(email).slice(0, 12),
+                    email,
+                    user_metadata: { full_name: fullName || email.split('@')[0] }
+                }
+            };
+            localStorage.setItem('survili_local_user', JSON.stringify(localSession));
+            currentUserSession = localSession;
+            await checkAuthSession();
+        }
+
         async function loginWithGoogle() {
             if (!dbClient) {
                 alert("Supabase client not initialized.");
@@ -850,322 +1002,22 @@
         }
 
         async function checkAuthSession() {
-            if (!dbClient) return;
-            const { data: { session } } = await dbClient.auth.getSession();
+            let session = null;
+            if (dbClient) {
+                const res = await dbClient.auth.getSession();
+                session = res.data ? res.data.session : null;
+            }
+            if (!session) {
+                const savedLocal = localStorage.getItem('survili_local_user');
+                if (savedLocal) {
+                    try {
+                        session = JSON.parse(savedLocal);
+                    } catch (e) {
+                        session = null;
+                    }
+                }
+            }
+
             currentUserSession = session;
             const authContainer = document.getElementById('authContainer');
-            const profileView = document.getElementById('userProfileView');
-            const headerName = document.getElementById('headerUserName');
-
-            if (session && session.user) {
-                if(authContainer) authContainer.classList.add('hidden');
-                if(profileView) profileView.classList.remove('hidden');
-                
-                const user = session.user;
-                const name = user.user_metadata?.full_name || user.email || 'User';
-                if(document.getElementById('profileDisplayName')) document.getElementById('profileDisplayName').innerText = name;
-                if(document.getElementById('profileDisplayEmail')) document.getElementById('profileDisplayEmail').innerText = user.email || '';
-                if(headerName) headerName.innerText = name.split(' ')[0];
-
-                await loadUserDataFromSupabase(user.id);
-            } else {
-                if(authContainer) authContainer.classList.remove('hidden');
-                if(profileView) profileView.classList.add('hidden');
-            }
-        }
-
-        async function logoutUser() {
-            if (dbClient) await dbClient.auth.signOut();
-            currentUserSession = null;
-            userInterests = [];
-            wishlist = [];
-            updateWishlistBadge();
-            renderCatalog();
-            renderWishlist();
-            checkAuthSession();
-            document.getElementById('headerUserName').innerText = currentLang === 'ka' ? 'პროფილი' : 'Profile';
-        }
-
-        function sendAIMessage() {
-            const input = document.getElementById('aiInput');
-            if (!input || !input.value.trim()) return;
-            const chat = document.getElementById('chatMessages');
-            
-            const userMsg = input.value.trim();
-            const youLabel = currentLang === 'ka' ? 'შენ' : 'You';
-            chat.innerHTML += `<div class="p-3 glass-panel rounded-2xl text-white text-right bg-brand-accent/20"><b>${youLabel}:</b> ${userMsg}</div>`;
-            input.value = '';
-            chat.scrollTop = chat.scrollHeight;
-
-            const typingId = 'typing-' + Date.now();
-            const thinkingText = translations[currentLang]['ai-thinking'];
-            chat.innerHTML += `<div id="${typingId}" class="p-3 glass-panel rounded-2xl text-gray-400 flex items-center gap-2">
-                <i class="fa-solid fa-wand-magic-sparkles text-brand-gold animate-spin"></i> 
-                <span>${thinkingText}</span>
-            </div>`;
-            chat.scrollTop = chat.scrollHeight;
-
-            setTimeout(() => {
-                const typingEl = document.getElementById(typingId);
-                if(typingEl) typingEl.remove();
-
-                const responseText = generateAISimulatedResponse(userMsg, currentLang);
-                const aiLabel = translations[currentLang]['ai-assistant'];
-                chat.innerHTML += `<div class="p-3 glass-panel rounded-2xl text-gray-200 space-y-2"><b>✨ ${aiLabel}:</b><br/>${responseText}</div>`;
-                chat.scrollTop = chat.scrollHeight;
-            }, 1000);
-        }
-
-        function generateAISimulatedResponse(text, lang) {
-            const lowerText = text.toLowerCase();
-            const ageMatch = lowerText.match(/(\d+)\s*(წლის|წლისაა|years?\s*old)/i);
-            const age = ageMatch ? parseInt(ageMatch[1]) : null;
-            const textWithoutAge = ageMatch ? lowerText.replace(ageMatch[0], ' ') : lowerText;
-            const numbers = textWithoutAge.match(/\d+/g);
-            let budget = numbers ? parseInt(numbers[0]) : null;
-
-            const isTech = lowerText.includes('ტექნიკ') || lowerText.includes('საათ') || lowerText.includes('ყურსასმენ') || lowerText.includes('გაჯეტ') || lowerText.includes('tech') || lowerText.includes('gadget');
-            const isSpa = lowerText.includes('სპა') || lowerText.includes('რელაქს') || lowerText.includes('მასაჟ') || lowerText.includes('spa') || lowerText.includes('relax');
-            const isExtreme = lowerText.includes('ფრენ') || lowerText.includes('პარაპლან') || lowerText.includes('ექსტრემ') || lowerText.includes('flight') || lowerText.includes('fly');
-            
-            const isMom = lowerText.includes('დედა') || lowerText.includes('mom') || lowerText.includes('mother');
-            const isFriend = lowerText.includes('მეგობარ') || lowerText.includes('friend');
-            const isPartner = lowerText.includes('შეყვარებულ') || lowerText.includes('ცოლ') || lowerText.includes('ქმარ') || lowerText.includes('პარტნიორ');
-            const isChild = age !== null || lowerText.includes('ბავშვ') || lowerText.includes('ნათლობ') || lowerText.includes('kid') || lowerText.includes('child');
-
-            if (lang === 'ka') {
-                let catalogRecs = [];
-                let freeIdeas = [];
-
-                if (isChild) {
-                    if (age !== null && age <= 9) {
-                        freeIdeas.push("• <b>ინტერაქტიული სამეცნიერო ან ხატვის ნაკრები</b> — ახალი იდეა ბავშვის შემოქმედებისთვის");
-                        freeIdeas.push("• <b>საბავშვო ილუსტრირებული წიგნების კრებული ან კონსტრუქტორი</b> — დამატებითი იდეა კატალოგის გარეთ");
-                    } else {
-                        freeIdeas.push("• <b>სამაგიდო თამაში ან 3D კონსტრუქტორი</b> — დამატებითი იდეა კატალოგის მიღმა");
-                        freeIdeas.push("• <b>სპორტული ინვენტარი ან სასაჩუქრე ბარათი</b> — თავისუფალი იდეა ასაკის მიხედვით");
-                    }
-                } else {
-                    if (budget && budget <= 160) {
-                        catalogRecs.push("• <b>ჭკვიანი საათი (Smartwatch)</b> — 150 ₾ (კატალოგიდან)");
-                        freeIdeas.push("• <b>პერსონალიზებული წიგნი ან ყავის/ჩაის სასაჩუქრე ნაკრები</b> — დამატებითი იდეა");
-                    } else if (budget && budget <= 250) {
-                        catalogRecs.push("• <b>უსადენო ყურსასმენები</b> — 220 ₾ (კატალოგიდან)");
-                        catalogRecs.push("• <b>სპა და რელაქსაციის ვაუჩერი</b> — 180 ₾ (კატალოგიდან)");
-                        freeIdeas.push("• <b>მასტერკლასის ვაუჩერი (კულინარია ან კერამიკა)</b> — დამატებითი იდეა");
-                    } else if (budget && budget > 250) {
-                        catalogRecs.push("• <b>პარაპლანით ფრენა გუდაურში</b> — 300 ₾ (კატალოგიდან)");
-                        freeIdeas.push("• <b>უქმეების მოგზაურობის პაკეტი ან ბუტიკ-სასტუმროს ვაუჩერი</b> — დამატებითი იდეა");
-                    }
-
-                    if (catalogRecs.length === 0 && freeIdeas.length === 0) {
-                        if (isTech) {
-                            catalogRecs.push("• <b>ჭკვიანი საათი (Smartwatch)</b> — 150 ₾ (კატალოგიდან)");
-                            catalogRecs.push("• <b>უსადენო ყურსასმენები</b> — 220 ₾ (კატალოგიდან)");
-                            freeIdeas.push("• <b>სამაგიდო ლამპა უსადენო დამტენით ან პორტატული პროექტორი</b> — დამატებითი იდეა");
-                        } else if (isSpa || isMom) {
-                            catalogRecs.push("• <b>სპა და რელაქსაციის ვაუჩერი</b> — 180 ₾ (კატალოგიდან)");
-                            freeIdeas.push("• <b>არომათერაპიის ნაკრები ან სასაჩუქრე სერტიფიკატი საყვარელ მაღაზიაში</b> — დამატებითი იდეა");
-                        } else if (isExtreme) {
-                            catalogRecs.push("• <b>პარაპლანით ფრენა გუდაურში</b> — 300 ₾ (კატალოგიდან)");
-                            freeIdeas.push("• <b>კარტინგის ან საცხენოსნო ტურის ვაუჩერი</b> — დამატებითი იდეა");
-                        } else {
-                            catalogRecs.push("• <b>უსადენო ყურსასმენები</b> — 220 ₾ (კატალოგიდან)");
-                            freeIdeas.push("• <b>ინდივიდუალური სასაჩუქრე ბოქსი (წიგნი, არომატული სანთელი, გემრიელობები)</b> — დამატებითი იდეა");
-                        }
-                    }
-                }
-
-                let targetPerson = isChild && age !== null ? `${age} წლის ბავშვისთვის` : isMom ? "დედისთვის" : isFriend ? "მეგობრისთვის" : isPartner ? "საყვარელი ადამიანისთვის" : "აღნიშნული მოთხოვნისთვის";
-                let interestNote = userInterests.length > 0 ? `<br/><small class="text-brand-gold">გათვალისწინებულია შენი შენახული ინტერესებიც: ${userInterests.join(', ')}</small>` : '';
-                const combined = [...catalogRecs, ...freeIdeas];
-                return `შესანიშნავი მოთხოვნაა! ${targetPerson} შევარჩიე როგორც კატალოგის ვარიანტები, ისე თავისუფალი იდეები:<br/><br/>${combined.join('<br/>')}${interestNote}<br/><br/>კატალოგში არსებული ნივთები შეგიძლია დაამატო სურვილების სიაში, ხოლო დამატებითი იდეები თავად მოვიფიქრე! 🎁`;
-            } else {
-                let catalogRecs = [];
-                let freeIdeas = [];
-
-                if (isChild) {
-                    freeIdeas.push("• <b>Interactive Science/Art Kit or Age-Appropriate Board Game</b> — Extra AI idea beyond catalog");
-                    freeIdeas.push("• <b>Illustrated Storybooks or Building Set</b> — Extra AI idea");
-                } else {
-                    if (budget && budget <= 160) {
-                        catalogRecs.push("• <b>Smart Watch</b> — 150 ₾ (From catalog)");
-                        freeIdeas.push("• <b>Curated Book or Specialty Coffee/Tea Box</b> — Extra AI idea");
-                    } else if (budget && budget <= 250) {
-                        catalogRecs.push("• <b>Wireless Earbuds</b> — 220 ₾ (From catalog)");
-                        catalogRecs.push("• <b>Spa Voucher</b> — 180 ₾ (From catalog)");
-                        freeIdeas.push("• <b>Pottery or Cooking Workshop Voucher</b> — Extra AI idea");
-                    } else if (budget && budget > 250) {
-                        catalogRecs.push("• <b>Paragliding Gudauri</b> — 300 ₾ (From catalog)");
-                        freeIdeas.push("• <b>Weekend Getaway or Boutique Hotel Voucher</b> — Extra AI idea");
-                    }
-
-                    if (catalogRecs.length === 0 && freeIdeas.length === 0) {
-                        if (isTech) {
-                            catalogRecs.push("• <b>Smart Watch</b> — 150 ₾ (From catalog)");
-                            catalogRecs.push("• <b>Wireless Earbuds</b> — 220 ₾ (From catalog)");
-                            freeIdeas.push("• <b>Smart Desk Lamp with Wireless Charger</b> — Extra AI idea");
-                        } else if (isSpa || isMom) {
-                            catalogRecs.push("• <b>Spa & Relaxation Voucher</b> — 180 ₾ (From catalog)");
-                            freeIdeas.push("• <b>Aromatherapy Gift Set or Store Gift Card</b> — Extra AI idea");
-                        } else if (isExtreme) {
-                            catalogRecs.push("• <b>Paragliding in Gudauri</b> — 300 ₾ (From catalog)");
-                            freeIdeas.push("• <b>Karting or Nature Trail Experience</b> — Extra AI idea");
-                        } else {
-                            catalogRecs.push("• <b>Wireless Earbuds</b> — 220 ₾ (From catalog)");
-                            freeIdeas.push("• <b>Custom Gift Box (Book, Candle, Treats)</b> — Extra AI idea");
-                        }
-                    }
-                }
-
-                const combined = [...catalogRecs, ...freeIdeas];
-                return `Great choice! Here are recommendations from both the catalog and my own ideas:<br/><br/>${combined.join('<br/>')}<br/><br/>You can add catalog items to your wishlist or explore the extra ideas I suggested! 🎁`;
-            }
-        }
-
-        function addMemberRow() {
-            const container = document.getElementById('membersContainer');
-            if(!container) return;
-            const row = document.createElement('div');
-            row.className = 'flex flex-col sm:flex-row gap-2 member-row';
-            row.innerHTML = `
-                <input type="text" placeholder="${translations[currentLang]['name-placeholder']}" required class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-name" data-i18n-placeholder="name-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-                <input type="email" placeholder="${translations[currentLang]['email-placeholder']}" required class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-email" data-i18n-placeholder="email-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-                <input type="url" placeholder="${translations[currentLang]['wishlist-placeholder']}" class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-wishlist" data-i18n-placeholder="wishlist-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-            `;
-            container.appendChild(row);
-        }
-
-        const santaForm = document.getElementById('santaForm');
-        if(santaForm) {
-            santaForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const groupName = document.getElementById('santaGroupName').value;
-                
-                const rows = document.querySelectorAll('.member-row');
-                const names = [];
-                const emails = [];
-                const wishlists = [];
-
-                rows.forEach(row => {
-                    const nameVal = row.querySelector('.member-name').value.trim();
-                    const emailVal = row.querySelector('.member-email').value.trim();
-                    const wishlistVal = row.querySelector('.member-wishlist').value.trim();
-                    
-                    if (nameVal && emailVal) {
-                        names.push(nameVal);
-                        emails.push(emailVal);
-                        wishlists.push(wishlistVal);
-                    }
-                });
-
-                if (names.length < 2) {
-                    alert(currentLang === 'ka' ? 'სანტების გასანაწილებლად საჭიროა სულ მცირე 2 სრულყოფილი მონაწილე!' : 'At least 2 participants with name and email required!');
-                    return;
-                }
-
-                let receiverIndices = names.map((_, i) => i);
-                let valid = false;
-                while (!valid) {
-                    receiverIndices.sort(() => Math.random() - 0.5);
-                    valid = receiverIndices.every((recIdx, giverIdx) => recIdx !== giverIdx);
-                }
-
-                const membersData = names.map((giver, idx) => ({
-                    giver: giver,
-                    giverEmail: emails[idx],
-                    target: names[receiverIndices[idx]],
-                    targetEmail: emails[receiverIndices[idx]],
-                    targetWishlist: wishlists[receiverIndices[idx]] || '#'
-                }));
-
-                if (dbClient) {
-                    try {
-                        await dbClient.from('secret_santa_groups').insert([{ group_name: groupName, members: JSON.stringify(membersData) }]);
-                    } catch (err) {
-                        console.error(err);
-                    }
-                }
-
-                renderSantaCards(membersData);
-            });
-        }
-
-        function renderSantaCards(members) {
-            const container = document.getElementById('santaCardsList');
-            if(!container) return;
-            container.innerHTML = '';
-
-            members.forEach((m, idx) => {
-                const card = document.createElement('div');
-                card.className = "glass-panel p-4 rounded-2xl border border-brand-accent/30 space-y-3";
-                card.innerHTML = `
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-sm"><i class="fa-solid fa-user text-brand-gold mr-2"></i>${m.giver}</span>
-                        <span class="text-[10px] text-gray-400">${m.giverEmail}</span>
-                    </div>
-                    <div id="target-box-${idx}" class="p-3 glass-panel-gold rounded-xl text-center hidden space-y-2">
-                        <span class="text-xs text-gray-400 block">${currentLang === 'ka' ? 'შენი სანტას სამიზნეა:' : 'Your target is:'}</span>
-                        <span class="font-extrabold text-brand-gold text-base block">${m.target}</span>
-                        
-                        <!-- საჯარო ინტერესების ჩვენება სანტასთვის -->
-                        <div class="text-xs text-gray-300 bg-brand-card/50 p-2 rounded-lg text-left">
-                            <b class="text-brand-gold">${currentLang === 'ka' ? 'ინტერესები:' : 'Interests:'}</b> <span id="target-interests-${idx}">იტვირთება...</span>
-                        </div>
-
-                        ${m.targetWishlist !== '#' ? `<a href="${m.targetWishlist}" target="_blank" class="inline-block text-xs text-brand-accent hover:underline"><i class="fa-solid fa-heart mr-1"></i>${currentLang === 'ka' ? 'სურვილების სიის ნახვა' : 'View Wishlist'}</a>` : ''}
-                    </div>
-                    <button onclick="toggleRevealTarget(${idx})" class="w-full py-2 rounded-xl bg-brand-accent/20 border border-brand-accent/40 text-xs text-white hover:bg-brand-accent transition-all">
-                        👁️ ${currentLang === 'ka' ? 'ვინაობის სანახავად დააჭირეთ' : 'Click to Reveal Identity'}
-                    </button>
-                `;
-                container.appendChild(card);
-                
-                loadTargetInterests(m.targetEmail, idx);
-            });
-
-            document.getElementById('santaResults').classList.remove('hidden');
-        }
-
-        async function loadTargetInterests(email, idx) {
-            if (!dbClient) return;
-            try {
-                const { data } = await dbClient.from('user_profiles').select('interests').eq('email', email).single();
-                const el = document.getElementById(`target-interests-${idx}`);
-                if (el && data && data.interests && data.interests.length > 0) {
-                    el.innerText = data.interests.join(', ');
-                } else if (el) {
-                    el.innerText = currentLang === 'ka' ? 'მითითებული არ არის' : 'Not specified';
-                }
-            } catch (e) {
-                const el = document.getElementById(`target-interests-${idx}`);
-                if (el) el.innerText = currentLang === 'ka' ? 'მითითებული არ არის' : 'Not specified';
-            }
-        }
-
-        function toggleRevealTarget(idx) {
-            const box = document.getElementById(`target-box-${idx}`);
-            if(box) box.classList.toggle('hidden');
-        }
-
-        window.onload = function() {
-            renderCatalog();
-            loadWishlistFromURL();
-            checkAuthSession();
-            const container = document.getElementById('starsContainer');
-            if(container) {
-                for (let i = 0; i < 60; i++) {
-                    const star = document.createElement('div');
-                    star.className = 'star';
-                    star.style.width = star.style.height = `${Math.random() * 3 + 1}px`;
-                    star.style.top = `${Math.random() * 100}%`;
-                    star.style.left = `${Math.random() * 100}%`;
-                    star.style.setProperty('--duration', `${Math.random() * 4 + 2}s`);
-                    container.appendChild(star);
-                }
-            }
-        };
-    </script>
-</body>
-</html>
-```[cite: 1]
+            const profileView = document.getElementById

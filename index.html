@@ -171,7 +171,7 @@
                     </span> ერთად
                 </h1>
                 <p class="text-gray-300 text-sm sm:text-base md:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto" data-i18n="hero-subtitle">
-                    არ იცი რა აჩუქო? მიუთითე ვისთვის ეძებ, ასაკი და ბიუჯეტი — ხელოვნური ინტელექტი შეგირჩევს საუკეთესო იდეებს კატალოგიდან.
+                    არ იცი რა აჩუქო? მიუთითე ვისთვის ეძებ და ბიუჯეტი — ხელოვნური ინტელექტი შეგირჩევს საუკეთესო იდეებს.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
                     <a href="#catalog" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:scale-105 transition-all text-center">
@@ -186,19 +186,78 @@
 
         <!-- CATALOG SECTION -->
         <section id="catalog" class="py-10 sm:py-16 px-4 max-w-7xl mx-auto w-full">
-            <div class="text-center mb-8 sm:mb-10">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="catalog-title">საჩუქრების AI კატალოგი (50 იდეა)</h2>
-                <p class="text-gray-400 text-xs sm:text-sm" data-i18n="catalog-desc">აირჩიე კატეგორია და დაამატე უბრენდო, ორიგინალური იდეები შენს სურვილების სიაში</p>
+            <div class="text-center mb-8 sm:mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="catalog-title">საჩუქრების AI კატალოგი</h2>
+                <p class="text-gray-400 text-xs sm:text-sm" data-i18n="catalog-desc">აირჩიე კატეგორია და დაამატე იდეები შენს სურვილების სიაში</p>
+                <div class="mt-4">
+                    <button type="button" onclick="toggleAddCatalogForm()" class="px-4 py-2 rounded-xl glass-panel border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10 text-xs font-bold inline-flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="catalog-add-btn">პროდუქტის / პარტნიორი ლინკის დამატება</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add Catalog Item Form (Partner Link OR Image + Price + Description) -->
+            <div id="addCatalogFormWrapper" class="hidden max-w-2xl mx-auto glass-panel p-5 sm:p-6 rounded-2xl border border-brand-gold/30 mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm sm:text-base font-bold text-brand-gold flex items-center gap-2">
+                        <i class="fa-solid fa-link"></i> <span data-i18n="catalog-form-title">ახალი ნივთის დამატება კატალოგში</span>
+                    </h3>
+                    <button type="button" onclick="toggleAddCatalogForm()" class="text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form id="addCatalogItemForm" onsubmit="handleAddCatalogItem(event)" class="space-y-3 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-gray-300 mb-1" data-i18n="label-prod-name">პროდუქტის დასახელება *</label>
+                            <input type="text" id="newProdName" required placeholder="მაგ: ყავის აპარატი" class="w-full glass-input p-2.5 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 mb-1" data-i18n="label-prod-cat">კატეგორია</label>
+                            <select id="newProdCat" class="w-full glass-input p-2.5 rounded-xl">
+                                <option value="tech">ტექნიკა & გაჯეტები</option>
+                                <option value="experience">შთაბეჭდილებები & სპა</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-300 mb-1" data-i18n="label-partner-url">პარტნიორი მაღაზიის ლინკი (თუ აქვთ საიტზე)</label>
+                        <input type="url" id="newProdUrl" placeholder="https://partner-store.ge/product" class="w-full glass-input p-2.5 rounded-xl">
+                    </div>
+
+                    <p class="text-[11px] text-brand-gold/90 pt-1" data-i18n="manual-fields-hint">
+                        თუ პარტნიორს საიტზე ლინკი არ აქვს, შეავსე სურათის ბმული, ფასი და აღწერა:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-gray-300 mb-1" data-i18n="label-prod-price">ფასი</label>
+                            <input type="text" id="newProdPrice" placeholder="მაგ: 120 ₾" class="w-full glass-input p-2.5 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 mb-1" data-i18n="label-prod-image">სურათის ბმული (URL)</label>
+                            <input type="url" id="newProdImage" placeholder="https://example.com/image.jpg" class="w-full glass-input p-2.5 rounded-xl">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-300 mb-1" data-i18n="label-prod-desc">აღწერა</label>
+                        <textarea id="newProdDesc" rows="2" placeholder="მოკლე აღწერა..." class="w-full glass-input p-2.5 rounded-xl"></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="toggleAddCatalogForm()" class="px-4 py-2 rounded-xl glass-panel text-gray-300 hover:text-white" data-i18n="btn-cancel">გაუქმება</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold" data-i18n="btn-save-product">კატალოგში დამატება</button>
+                    </div>
+                </form>
             </div>
 
             <!-- Categories Filter -->
-            <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
-                <button onclick="filterCatalog('all')" data-cat="all" class="cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-brand-gold border border-brand-gold/60 bg-brand-gold/15 transition-all" data-i18n="cat-all">ყველა (50)</button>
-                <button onclick="filterCatalog('kids')" data-cat="kids" class="cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-kids">საბავშვო</button>
-                <button onclick="filterCatalog('tech')" data-cat="tech" class="cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-tech">ტექნიკა & გაჯეტები</button>
-                <button onclick="filterCatalog('experience')" data-cat="experience" class="cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-exp">შთაბეჭდილებები & სპა</button>
-                <button onclick="filterCatalog('home')" data-cat="home" class="cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-home">სახლი & დეკორი</button>
-                <button onclick="filterCatalog('hobby')" data-cat="hobby" class="cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-hobby">ჰობი & შემოქმედება</button>
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 sm:mb-10">
+                <button onclick="filterCatalog('all')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-brand-gold border border-brand-gold/30 hover:bg-brand-gold/20 transition-all" data-i18n="cat-all">ყველა</button>
+                <button onclick="filterCatalog('tech')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-tech">ტექნიკა & გაჯეტები</button>
+                <button onclick="filterCatalog('experience')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all" data-i18n="cat-exp">შთაბეჭდილებები & სპა</button>
             </div>
 
             <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
@@ -210,7 +269,7 @@
                 <div class="text-center mb-6 sm:mb-8">
                     <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Secret Santa</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1 sm:mt-2" data-i18n="santa-title">გახდი სანტა შენი გუნდისთვის</h2>
-                    <p class="text-gray-300 text-xs sm:text-sm mt-2" data-i18n="santa-desc">დაამატეთ მონაწილეები, გაანაწილეთ სანტები კონფიდენციალურად და ნახეთ მათი სურვილების სიები.</p>
+                    <p class="text-gray-300 text-xs sm:text-sm mt-2" data-i18n="santa-desc">დაამატეთ მონაწილეები, გაანაწილეთ სანტები კონფიდენციალურად და ნახეთ მათი ინტერესები და სურვილები.</p>
                 </div>
 
                 <form id="santaForm" class="space-y-4">
@@ -224,7 +283,7 @@
                         <div class="flex flex-col sm:flex-row gap-2 member-row">
                             <input type="text" placeholder="სახელი გვარი" required class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-name" data-i18n-placeholder="name-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                             <input type="email" placeholder="ელ-ფოსტა" required class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-email" data-i18n-placeholder="email-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-                            <input type="url" placeholder="Wishlist ბმული" class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-wishlist" data-i18n-placeholder="wishlist-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <input type="url" placeholder="Wishlist ბმული (არასავალდებულო)" class="flex-1 glass-input p-2.5 sm:p-3 rounded-xl text-sm member-wishlist" data-i18n-placeholder="wishlist-placeholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                         </div>
                     </div>
 
@@ -255,40 +314,28 @@
 
     <!-- AI CHAT MODAL -->
     <div id="aiChatModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="w-full max-w-lg glass-panel p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-accent/40 relative flex flex-col h-[520px] sm:h-[550px]">
+        <div class="w-full max-w-lg glass-panel p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-accent/40 relative flex flex-col h-[480px] sm:h-[500px]">
             <button onclick="closeAIChatModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
                 <i class="fa-solid fa-wand-magic-sparkles text-brand-gold"></i> <span data-i18n="ai-modal-title">სურვილის AI ასისტენტი</span>
             </h3>
-            <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 pr-1 mb-3 text-xs leading-relaxed">
+            <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 pr-1 mb-4 text-xs">
                 <div class="p-3 glass-panel rounded-2xl text-gray-300" data-i18n="ai-welcome">
-                    გამარჯობა! მე ვარ სურვილის AI ასისტენტი. მომწერე ვისთვის ეძებ საჩუქარს და მე კატალოგიდან შეგირჩევ საუკეთესო ვარიანტებს!
+                    გამარჯობა! მე ვარ სურვილის AI ასისტენტი. ვისთვის ეძებ საჩუქარს და რა ბიუჯეტი გაქვს?
                 </div>
             </div>
-            <!-- Quick Suggestions Chips -->
-            <div class="flex flex-wrap gap-1.5 mb-2.5">
-                <button onclick="quickAIPrompt(currentLang === 'ka' ? '7 წლის ბავშვისთვის' : 'For a 7 year old kid')" class="px-2.5 py-1 rounded-lg bg-brand-accent/20 border border-brand-accent/40 text-[11px] text-brand-gold hover:bg-brand-accent/30 transition-all">
-                    🧸 <span data-i18n="chip-kid">7 წლის ბავშვისთვის</span>
-                </button>
-                <button onclick="quickAIPrompt(currentLang === 'ka' ? 'დედისთვის 150 ლარამდე' : 'For mom under 150 GEL')" class="px-2.5 py-1 rounded-lg bg-brand-accent/20 border border-brand-accent/40 text-[11px] text-brand-gold hover:bg-brand-accent/30 transition-all">
-                    💐 <span data-i18n="chip-mom">დედისთვის 150 ₾-მდე</span>
-                </button>
-                <button onclick="quickAIPrompt(currentLang === 'ka' ? 'მეგობრისთვის ტექნიკა 250 ლარად' : 'Tech gift for friend 250 GEL')" class="px-2.5 py-1 rounded-lg bg-brand-accent/20 border border-brand-accent/40 text-[11px] text-brand-gold hover:bg-brand-accent/30 transition-all">
-                    🎧 <span data-i18n="chip-tech">ტექნიკა 250 ₾</span>
-                </button>
-            </div>
             <div class="flex gap-2">
-                <input type="text" id="aiInput" onkeypress="if(event.key==='Enter') sendAIMessage()" placeholder="მაგ: 7 წლის ბავშვისთვის 120 ლარამდე..." class="flex-1 glass-input p-3 rounded-xl text-xs" data-i18n-placeholder="ai-placeholder">
-                <button onclick="sendAIMessage()" class="px-4 sm:px-5 py-3 rounded-xl bg-brand-accent text-white font-bold text-xs hover:bg-brand-accentHover transition-all" data-i18n="ai-send">გაგზავნა</button>
+                <input type="text" id="aiInput" onkeypress="if(event.key==='Enter') sendAIMessage()" placeholder="დაწერე შენი კითხვა..." class="flex-1 glass-input p-3 rounded-xl text-xs" data-i18n-placeholder="ai-placeholder">
+                <button onclick="sendAIMessage()" class="px-4 sm:px-5 py-3 rounded-xl bg-brand-accent text-white font-bold text-xs" data-i18n="ai-send">გაგზავნა</button>
             </div>
         </div>
     </div>
 
     <!-- USER ACCOUNT MODAL -->
     <div id="userModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="w-full max-w-md glass-panel p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-accent/40 relative">
+        <div class="w-full max-w-lg glass-panel p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-accent/40 relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeUserModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
@@ -297,7 +344,7 @@
             </h3>
 
             <div id="authContainer" class="space-y-4">
-                <p class="text-xs text-gray-300" data-i18n="auth-desc">შედით სისტემაში თქვენი Google ანგარიშით, რათა შეინახოთ სურვილების სია:</p>
+                <p class="text-xs text-gray-300" data-i18n="auth-desc">შედით სისტემაში თქვენი Google ანგარიშით, რათა მართოთ თქვენი ინტერესები და სურვილები:</p>
                 
                 <button onclick="loginWithGoogle()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-accent to-pink-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-3 shadow-lg hover:opacity-90 transition-all">
                     <i class="fa-brands fa-google text-white text-base"></i>
@@ -305,15 +352,33 @@
                 </button>
             </div>
 
-            <div id="userProfileView" class="space-y-4 hidden text-center">
-                <div class="w-16 h-16 rounded-full bg-brand-accent/20 mx-auto flex items-center justify-center text-brand-gold text-2xl border border-brand-accent/40">
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
-                <div>
+            <!-- Logged In Profile View -->
+            <div id="userProfileView" class="space-y-5 hidden">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-brand-accent/20 mx-auto flex items-center justify-center text-brand-gold text-2xl border border-brand-accent/40 mb-2">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
                     <h4 id="profileDisplayName" class="text-white font-bold text-sm">მომხმარებელი</h4>
                     <p id="profileDisplayEmail" class="text-xs text-gray-400 mt-0.5">user@example.com</p>
                 </div>
-                <button onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 font-semibold text-xs hover:bg-red-500/30 transition-all" data-i18n="btn-logout">
+
+                <!-- Public Interests Section -->
+                <div class="space-y-2 border-t border-brand-accent/20 pt-4">
+                    <label class="block text-xs font-bold text-brand-gold" data-i18n="profile-interests-label">ჩემი ინტერესები & ჰობი (ხილვადია სეკრეტ სანტასთვის და AI-სთვის):</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="userInterestInput" placeholder="მაგ: ფოტოგრაფია, წიგნები..." class="flex-1 glass-input p-2.5 rounded-xl text-xs" data-i18n-placeholder="profile-interest-placeholder">
+                        <button onclick="addUserInterest()" class="px-4 py-2.5 rounded-xl bg-brand-accent text-white font-semibold text-xs" data-i18n="profile-interest-add">დამატება</button>
+                    </div>
+                    <div id="userInterestsContainer" class="flex flex-wrap gap-1.5 mt-2"></div>
+                </div>
+
+                <!-- Private Profile Wishlist -->
+                <div class="space-y-2 border-t border-brand-accent/20 pt-4">
+                    <h5 class="text-xs font-bold text-brand-gold" data-i18n="profile-wishlist-title">ჩემი პირადი სურვილების სია (დაფარულია):</h5>
+                    <div id="profileWishlistContainer" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+                </div>
+
+                <button onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 font-semibold text-xs hover:bg-red-500/30 transition-all mt-4" data-i18n="btn-logout">
                     გასვლა სისტემიდან
                 </button>
             </div>
@@ -340,12 +405,6 @@
         </div>
     </div>
 
-    <!-- CUSTOM MESSAGE TOAST (Replaces native alert) -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden glass-panel border border-brand-gold/50 px-4 py-3 rounded-2xl shadow-2xl text-xs text-white flex items-center gap-2.5 transition-all">
-        <i class="fa-solid fa-circle-info text-brand-gold text-base"></i>
-        <span id="toastText"></span>
-    </div>
-
     <!-- JAVASCRIPT LOGIC -->
     <script>
         const SUPABASE_URL = "https://ktvoacxzsikryqfchxlp.supabase.co";
@@ -356,18 +415,6 @@
             dbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
-        function showToast(msg) {
-            const toast = document.getElementById('toastNotification');
-            const toastText = document.getElementById('toastText');
-            if (!toast || !toastText) return;
-            toastText.innerText = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3500);
-        }
-
         const translations = {
             ka: {
                 "nav-home": "მთავარი",
@@ -376,19 +423,28 @@
                 "nav-ai": "AI ასისტენტი",
                 "nav-profile": "პროფილი",
                 "hero-title": "იპოვე იდეალური საჩუქარი <br/> <span class='bg-clip-text text-transparent bg-gradient-to-r from-brand-accent via-pink-400 to-brand-gold'>სურვილის AI ასისტენტთან</span> ერთად",
-                "hero-subtitle": "არ იცი რა აჩუქო? მიუთითე ვისთვის ეძებ, ასაკი და ბიუჯეტი — ხელოვნური ინტელექტი შეგირჩევს საუკეთესო იდეებს კატალოგიდან.",
+                "hero-subtitle": "არ იცი რა აჩუქო? მიუთითე ვისთვის ეძებ და ბიუჯეტი — ხელოვნური ინტელექტი შეგირჩევს საუკეთესო იდეებს.",
                 "hero-btn-catalog": "კატალოგის დათვალიერება",
                 "hero-btn-ai": "AI კონსულტაცია",
-                "catalog-title": "საჩუქრების AI კატალოგი (50 იდეა)",
-                "catalog-desc": "აირჩიე კატეგორია და დაამატე უბრენდო, ორიგინალური იდეები შენს სურვილების სიაში",
-                "cat-all": "ყველა (50)",
-                "cat-kids": "საბავშვო",
+                "catalog-title": "საჩუქრების AI კატალოგი",
+                "catalog-desc": "აირჩიე კატეგორია და დაამატე იდეები შენს სურვილების სიაში",
+                "catalog-add-btn": "პროდუქტის / პარტნიორი ლინკის დამატება",
+                "catalog-form-title": "ახალი ნივთის დამატება კატალოგში",
+                "label-prod-name": "პროდუქტის დასახელება *",
+                "label-prod-cat": "კატეგორია",
+                "label-partner-url": "პარტნიორი მაღაზიის ლინკი (თუ აქვთ საიტზე)",
+                "manual-fields-hint": "თუ პარტნიორს საიტზე ლინკი არ აქვს, შეავსე სურათის ბმული, ფასი და აღწერა:",
+                "label-prod-price": "ფასი",
+                "label-prod-image": "სურათის ბმული (URL)",
+                "label-prod-desc": "აღწერა",
+                "btn-cancel": "გაუქმება",
+                "btn-save-product": "კატალოგში დამატება",
+                "partner-link-label": "მაღაზიის ლინკი",
+                "cat-all": "ყველა",
                 "cat-tech": "ტექნიკა & გაჯეტები",
                 "cat-exp": "შთაბეჭდილებები & სპა",
-                "cat-home": "სახლი & დეკორი",
-                "cat-hobby": "ჰობი & შემოქმედება",
                 "santa-title": "გახდი სანტა შენი გუნდისთვის",
-                "santa-desc": "დაამატეთ მონაწილეები, გაანაწილეთ სანტები კონფიდენციალურად და ნახეთ მათი სურვილების სიები.",
+                "santa-desc": "დაამატეთ მონაწილეები, გაანაწილეთ სანტები კონფიდენციალურად და ნახეთ მათი ინტერესები.",
                 "label-group": "ჯგუფის / კომპანიის დასახელება",
                 "label-members": "მონაწილეები",
                 "btn-add": "წევრის დამატება",
@@ -399,23 +455,24 @@
                 "email-placeholder": "ელ-ფოსტა",
                 "wishlist-placeholder": "Wishlist ბმული",
                 "ai-modal-title": "სურვილის AI ასისტენტი",
-                "ai-welcome": "გამარჯობა! მე ვარ სურვილის AI ასისტენტი. მომწერე ვისთვის ეძებ საჩუქარს და მე კატალოგიდან შეგირჩევ საუკეთესო ვარიანტებს!",
-                "ai-placeholder": "მაგ: 7 წლის ბავშვისთვის 120 ლარამდე...",
+                "ai-welcome": "გამარჯობა! მე ვარ სურვილის AI ასისტენტი. ვისთვის ეძებ საჩუქარს და რა ბიუჯეტი გაქვს?",
+                "ai-placeholder": "დაწერე შენი კითხვა...",
                 "ai-send": "გაგზავნა",
                 "ai-you": "შენ",
                 "ai-assistant": "AI ასისტენტი",
-                "ai-thinking": "AI ასისტენტი არჩევს საჩუქრებს...",
-                "chip-kid": "7 წლის ბავშვისთვის",
-                "chip-mom": "დედისთვის 150 ₾-მდე",
-                "chip-tech": "ტექნიკა 250 ₾",
+                "ai-thinking": "AI ასისტენტი ფიქრობს...",
                 "modal-user-title": "ავტორიზაცია / პროფილი",
-                "auth-desc": "შედით სისტემაში თქვენი Google ანგარიშით, რათა შეინახოთ სურვილების სია:",
+                "auth-desc": "შედით სისტემაში თქვენი Google ანგარიშით, რათა მართოთ თქვენი ინტერესები:",
                 "btn-google": "შესვლა Google-ით",
                 "btn-logout": "გასვლა სისტემიდან",
                 "wishlist-title": "ჩემი სურვილების სია",
                 "wishlist-empty": "სურვილების სია ცარიელია",
                 "wishlist-share": "სიის ბმულის კოპირება / გაზიარება",
-                "wishlist-copied": "✓ ბმული დაკოპირდა!"
+                "wishlist-copied": "✓ ბმული დაკოპირდა!",
+                "profile-interests-label": "ჩემი ინტერესები & ჰობი (ხილვადია სეკრეტ სანტასთვის):",
+                "profile-interest-placeholder": "მაგ: ფოტოგრაფია, წიგნები...",
+                "profile-interest-add": "დამატება",
+                "profile-wishlist-title": "ჩემი პირადი სურვილების სია (დაფარულია):"
             },
             en: {
                 "nav-home": "Home",
@@ -424,19 +481,28 @@
                 "nav-ai": "AI Assistant",
                 "nav-profile": "Profile",
                 "hero-title": "Find the Perfect Gift <br/> <span class='bg-clip-text text-transparent bg-gradient-to-r from-brand-accent via-pink-400 to-brand-gold'>with Survili AI Assistant</span>",
-                "hero-subtitle": "Don't know what to gift? Specify who you are looking for, their age, and budget — AI will choose the best ideas from our catalog.",
+                "hero-subtitle": "Don't know what to gift? Specify who you are looking for and your budget — AI will choose the best ideas.",
                 "hero-btn-catalog": "Browse Catalog",
                 "hero-btn-ai": "AI Consultation",
-                "catalog-title": "AI Gift Catalog (50 Ideas)",
-                "catalog-desc": "Select a category and add unbranded, original gift ideas to your wishlist",
-                "cat-all": "All (50)",
-                "cat-kids": "Kids & Toys",
+                "catalog-title": "AI Gift Catalog",
+                "catalog-desc": "Select a category and add ideas to your wishlist",
+                "catalog-add-btn": "Add Product / Partner Link",
+                "catalog-form-title": "Add New Item to Catalog",
+                "label-prod-name": "Product Name *",
+                "label-prod-cat": "Category",
+                "label-partner-url": "Partner Store Link (if available)",
+                "manual-fields-hint": "If the partner has no product link on their site, fill in image URL, price, and description:",
+                "label-prod-price": "Price",
+                "label-prod-image": "Image URL",
+                "label-prod-desc": "Description",
+                "btn-cancel": "Cancel",
+                "btn-save-product": "Add to Catalog",
+                "partner-link-label": "Store Link",
+                "cat-all": "All",
                 "cat-tech": "Tech & Gadgets",
                 "cat-exp": "Experiences & Spa",
-                "cat-home": "Home & Decor",
-                "cat-hobby": "Hobby & Creativity",
                 "santa-title": "Become Santa for Your Team",
-                "santa-desc": "Add participants, confidentially assign santas, and view their wishlists.",
+                "santa-desc": "Add participants, confidentially assign santas, and view their interests.",
                 "label-group": "Group / Company Name",
                 "label-members": "Participants",
                 "btn-add": "Add Member",
@@ -447,29 +513,28 @@
                 "email-placeholder": "Email",
                 "wishlist-placeholder": "Wishlist Link",
                 "ai-modal-title": "Survili AI Assistant",
-                "ai-welcome": "Hello! I am Survili AI Assistant. Tell me who you are shopping for and I will select the best items from our catalog!",
-                "ai-placeholder": "e.g., for a 7 year old kid under 120 GEL...",
+                "ai-welcome": "Hello! I am Survili AI Assistant. Who are you looking a gift for and what is your budget?",
+                "ai-placeholder": "Type your question...",
                 "ai-send": "Send",
                 "ai-you": "You",
                 "ai-assistant": "AI Assistant",
-                "ai-thinking": "AI Assistant is selecting gifts...",
-                "chip-kid": "For a 7 year old kid",
-                "chip-mom": "For mom under 150 GEL",
-                "chip-tech": "Tech under 250 GEL",
+                "ai-thinking": "AI Assistant is thinking...",
                 "modal-user-title": "Authorization / Profile",
-                "auth-desc": "Sign in with your Google account to save your wishlist:",
+                "auth-desc": "Sign in with your Google account to manage your interests:",
                 "btn-google": "Sign in with Google",
                 "btn-logout": "Sign Out",
                 "wishlist-title": "My Wishlist",
                 "wishlist-empty": "Your Wishlist is empty",
                 "wishlist-share": "Copy / Share Wishlist Link",
-                "wishlist-copied": "✓ Link Copied!"
+                "wishlist-copied": "✓ Link Copied!",
+                "profile-interests-label": "My Interests & Hobbies (visible to Secret Santa):",
+                "profile-interest-placeholder": "e.g., photography, books...",
+                "profile-interest-add": "Add",
+                "profile-wishlist-title": "My Private Wishlist (Hidden):"
             }
         };
 
         let currentLang = 'ka';
-        let currentCategory = 'all';
-
         function toggleLanguage() {
             currentLang = currentLang === 'ka' ? 'en' : 'ka';
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -485,146 +550,100 @@
                 }
             });
             document.getElementById('langLabel').innerText = currentLang === 'ka' ? 'GE | EN' : 'EN | GE';
-            renderCatalog(currentCategory);
+            renderCatalog();
             renderWishlist();
+            renderUserInterests();
+            renderProfileWishlist();
         }
 
-        // 50 UNBRANDED DIVERSE GIFT ITEMS WITH GENDER, INTERESTS & AGE METADATA FOR AI MATCHING
         const catalogItems = [
-            // --- KIDS (საბავშვო - 12 პროდუქტი) ---
-            { id: 1, nameKa: "მაგნიტური კონსტრუქტორის ნაკრები (100 დეტალი)", nameEn: "Magnetic Building Blocks Set (100 pcs)", priceValue: 95, price: "95 ₾", cat: "kids", icon: "fa-cubes", gender: "unisex", minAge: 3, maxAge: 12, interests: ["toys", "science"], tags: ["ბავშვ", "კონსტრუქტორ", "სათამაშო", "ლოგიკ", "kid", "child", "toy", "blocks"] },
-            { id: 2, nameKa: "საბავშვო ასტრონომიული ტელესკოპი", nameEn: "Kids Astronomical Telescope", priceValue: 165, price: "165 ₾", cat: "kids", icon: "fa-meteor", gender: "unisex", minAge: 6, maxAge: 15, interests: ["science", "adventure"], tags: ["ბავშვ", "კოსმოს", "ვარსკვლავ", "მეცნიერ", "kid", "child", "science", "space"] },
-            { id: 3, nameKa: "პატარა მეცნიერის ქიმიური ექსპერიმენტების ნაკრები", nameEn: "Junior Scientist Chemistry Lab Kit", priceValue: 75, price: "75 ₾", cat: "kids", icon: "fa-flask", gender: "unisex", minAge: 6, maxAge: 13, interests: ["science", "toys"], tags: ["ბავშვ", "ექსპერიმენტ", "მეცნიერ", "შემეცნებით", "kid", "child", "science", "lab"] },
-            { id: 4, nameKa: "მანათობელი გლობუსი ღამის სანათის ფუნქციით", nameEn: "Illuminated World Globe Night Light", priceValue: 85, price: "85 ₾", cat: "kids", icon: "fa-earth-americas", gender: "unisex", minAge: 5, maxAge: 14, interests: ["science", "adventure", "home"], tags: ["ბავშვ", "გეოგრაფია", "გლობუს", "სანათ", "kid", "child", "globe", "geography"] },
-            { id: 5, nameKa: "საბავშვო ციფრული ფოტოაპარატი მყისიერი ბეჭდვით", nameEn: "Kids Instant Print Digital Camera", priceValue: 130, price: "130 ₾", cat: "kids", icon: "fa-camera-retro", gender: "female", minAge: 5, maxAge: 13, interests: ["art", "tech", "toys"], tags: ["ბავშვ", "ფოტო", "კამერა", "გოგო", "kid", "child", "camera", "photo"] },
-            { id: 6, nameKa: "ხის ჭადრაკისა და შაშის სასწავლო ნაკრები", nameEn: "Wooden Chess & Checkers Learning Set", priceValue: 65, price: "65 ₾", cat: "kids", icon: "fa-chess", gender: "unisex", minAge: 6, maxAge: 16, interests: ["gaming", "science"], tags: ["ბავშვ", "ჭადრაკ", "ლოგიკ", "სამაგიდო", "kid", "child", "chess", "board"] },
-            { id: 7, nameKa: "ინტერაქტიული რობოტი-ლეკვი დისტანციური მართვით", nameEn: "Interactive Remote Control Robot Puppy", priceValue: 145, price: "145 ₾", cat: "kids", icon: "fa-robot", gender: "male", minAge: 4, maxAge: 11, interests: ["toys", "tech"], tags: ["ბავშვ", "რობოტ", "სათამაშო", "პულტიან", "ბიჭ", "kid", "child", "robot", "toy"] },
-            { id: 8, nameKa: "საბავშვო სამხატვრო მოლბერტი და საღებავების ჩემოდანი", nameEn: "Kids Art Easel & Painting Case", priceValue: 110, price: "110 ₾", cat: "kids", icon: "fa-palette", gender: "female", minAge: 4, maxAge: 12, interests: ["art", "toys"], tags: ["ბავშვ", "ხატვ", "საღებავ", "შემოქმედ", "გოგო", "kid", "child", "art", "painting"] },
-            { id: 9, nameKa: "კარავი-ვიგვამი საბავშვო ოთახისთვის განათებით", nameEn: "Kids Playroom Teepee Tent with Fairy Lights", priceValue: 155, price: "155 ₾", cat: "kids", icon: "fa-campground", gender: "female", minAge: 3, maxAge: 10, interests: ["toys", "home"], tags: ["ბავშვ", "კარავ", "ოთახ", "სათამაშო", "გოგო", "kid", "child", "tent", "play"] },
-            { id: 10, nameKa: "საბავშვო 3D კალამი ფერადი პლასტიკის ნაკრებით", nameEn: "Kids 3D Printing Pen with Filament Set", priceValue: 90, price: "90 ₾", cat: "kids", icon: "fa-wand-magic", gender: "unisex", minAge: 7, maxAge: 15, interests: ["art", "tech", "toys"], tags: ["ბავშვ", "3D", "ხატვ", "ტექნიკ", "kid", "child", "3d", "creative"] },
-            { id: 11, nameKa: "ბალანსის სკუტერი მანათობელი ბორბლებით", nameEn: "Kids Scooter with LED Light-Up Wheels", priceValue: 140, price: "140 ₾", cat: "kids", icon: "fa-bicycle", gender: "male", minAge: 4, maxAge: 11, interests: ["sport", "adventure", "toys"], tags: ["ბავშვ", "სკუტერ", "სპორტ", "ეზო", "ბიჭ", "kid", "child", "scooter", "outdoor"] },
-            { id: 12, nameKa: "მზის სისტემის 3D პლანეტარიუმის ასაწყობი მოდელი", nameEn: "3D Solar System Planetarium Model Kit", priceValue: 55, price: "55 ₾", cat: "kids", icon: "fa-sun", gender: "male", minAge: 6, maxAge: 13, interests: ["science", "toys"], tags: ["ბავშვ", "პლანეტ", "ასაწყობ", "კოსმოს", "ბიჭ", "kid", "child", "planet", "space"] },
-
-            // --- TECH & GADGETS (ტექნიკა & გაჯეტები - 10 პროდუქტი) ---
-            { id: 13, nameKa: "ჭკვიანი ფიტნეს საათი (Smartwatch)", nameEn: "Smart Fitness Watch", priceValue: 150, price: "150 ₾", cat: "tech", icon: "fa-clock", gender: "unisex", minAge: 12, maxAge: 99, interests: ["tech", "sport"], tags: ["ტექნიკ", "საათ", "სპორტ", "მეგობარ", "პარტნიორ", "tech", "watch", "fitness"] },
-            { id: 14, nameKa: "უსადენო ყურსასმენები ხმაურის ჩახშობით", nameEn: "Wireless Noise-Cancelling Earbuds", priceValue: 220, price: "220 ₾", cat: "tech", icon: "fa-headphones", gender: "unisex", minAge: 12, maxAge: 99, interests: ["tech", "music"], tags: ["ტექნიკ", "ყურსასმენ", "მუსიკ", "მეგობარ", "tech", "earbuds", "audio", "music"] },
-            { id: 15, nameKa: "პორტატული წყალგაუმტარი ბლუთუზ დინამიკი", nameEn: "Portable Waterproof Bluetooth Speaker", priceValue: 135, price: "135 ₾", cat: "tech", icon: "fa-volume-high", gender: "male", minAge: 12, maxAge: 99, interests: ["tech", "music", "adventure"], tags: ["ტექნიკ", "დინამიკ", "მუსიკ", "მოგზაურ", "ბიჭ", "tech", "speaker", "music"] },
-            { id: 16, nameKa: "ელექტრონული წიგნების წამკითხველი (E-Reader)", nameEn: "E-Ink Electronic Book Reader", priceValue: 320, price: "320 ₾", cat: "tech", icon: "fa-book-open", gender: "unisex", minAge: 14, maxAge: 99, interests: ["reading", "tech"], tags: ["ტექნიკ", "წიგნ", "კითხვ", "დედა", "მეგობარ", "tech", "book", "reading"] },
-            { id: 17, nameKa: "მინი პორტატული პროექტორი სახლის კინოთეატრისთვის", nameEn: "Mini Portable Home Cinema Projector", priceValue: 290, price: "290 ₾", cat: "tech", icon: "fa-film", gender: "unisex", minAge: 13, maxAge: 99, interests: ["tech", "home"], tags: ["ტექნიკ", "კინო", "ფილმ", "პარტნიორ", "ოჯახ", "tech", "projector", "cinema"] },
-            { id: 18, nameKa: "სწრაფი დამუხტვის პორტატული დამტენი (20,000 mAh)", nameEn: "Fast-Charging Power Bank (20,000 mAh)", priceValue: 95, price: "95 ₾", cat: "tech", icon: "fa-battery-full", gender: "unisex", minAge: 13, maxAge: 99, interests: ["tech", "adventure"], tags: ["ტექნიკ", "დამტენ", "მოგზაურ", "კოლეგა", "tech", "powerbank", "travel"] },
-            { id: 19, nameKa: "უსადენო დამტენი სადგური 3-1-ში სმარტფონისა და საათისთვის", nameEn: "3-in-1 Wireless Charging Station", priceValue: 115, price: "115 ₾", cat: "tech", icon: "fa-charging-station", gender: "male", minAge: 15, maxAge: 99, interests: ["tech", "home"], tags: ["ტექნიკ", "დამტენ", "ოფის", "კოლეგა", "მამა", "ბიჭ", "tech", "charger", "desk"] },
-            { id: 20, nameKa: "მექანიკური უსადენო გეიმინგ კლავიატურა განათებით", nameEn: "Backlit Wireless Mechanical Gaming Keyboard", priceValue: 185, price: "185 ₾", cat: "tech", icon: "fa-keyboard", gender: "male", minAge: 12, maxAge: 99, interests: ["gaming", "tech"], tags: ["ტექნიკ", "კლავიატურ", "კომპიუტერ", "გეიმ", "ბიჭ", "tech", "keyboard", "gaming"] },
-            { id: 21, nameKa: "ციფრული ფოტო ჩარჩო Wi-Fi სინქრონიზაციით", nameEn: "Wi-Fi Smart Digital Photo Frame", priceValue: 195, price: "195 ₾", cat: "tech", icon: "fa-image", gender: "female", minAge: 18, maxAge: 99, interests: ["home", "tech"], tags: ["ტექნიკ", "ფოტო", "დედა", "ბებია", "ოჯახ", "ქალ", "tech", "photo", "mom", "family"] },
-            { id: 22, nameKa: "სმარტ თერმო-ჭიქა ტემპერატურის კონტროლით", nameEn: "Smart Temperature-Control Travel Mug", priceValue: 110, price: "110 ₾", cat: "tech", icon: "fa-mug-hot", gender: "unisex", minAge: 16, maxAge: 99, interests: ["tech", "cooking"], tags: ["ტექნიკ", "ყავა", "ჩაი", "კოლეგა", "ოფის", "tech", "coffee", "colleague"] },
-
-            // --- EXPERIENCES & SPA (შთაბეჭდილებები & სპა - 9 პროდუქტი) ---
-            { id: 23, nameKa: "სპა და რელაქსაციის სრული პაკეტის ვაუჩერი", nameEn: "Full Spa & Relaxation Package Voucher", priceValue: 180, price: "180 ₾", cat: "experience", icon: "fa-spa", gender: "female", minAge: 18, maxAge: 99, interests: ["beauty", "relax"], tags: ["სპა", "რელაქს", "მასაჟ", "დედა", "პარტნიორ", "გოგო", "ქალ", "spa", "relax", "mom"] },
-            { id: 24, nameKa: "პარაპლანით ფრენა ინსტრუქტორთან ერთად გუდაურში", nameEn: "Tandem Paragliding Flight in Gudauri", priceValue: 300, price: "300 ₾", cat: "experience", icon: "fa-plane", gender: "unisex", minAge: 16, maxAge: 70, interests: ["adventure", "sport"], tags: ["ფრენ", "პარაპლან", "ექსტრემ", "თავგადასავალ", "flight", "adventure", "extreme"] },
-            { id: 25, nameKa: "კერამიკის ძერწვის მასტერკლასი ორ პერსონაზე", nameEn: "Pottery & Ceramics Workshop for Two", priceValue: 140, price: "140 ₾", cat: "experience", icon: "fa-hands-holding-circle", gender: "female", minAge: 10, maxAge: 99, interests: ["art", "relax"], tags: ["მასტერკლას", "კერამიკ", "ხელოვნებ", "პარტნიორ", "გოგო", "pottery", "workshop", "date"] },
-            { id: 26, nameKa: "ცხენებით გასეირნება ბუნებაში ინსტრუქტორთან ერთად", nameEn: "Guided Horseback Riding Tour in Nature", priceValue: 120, price: "120 ₾", cat: "experience", icon: "fa-horse", gender: "unisex", minAge: 8, maxAge: 75, interests: ["adventure", "sport"], tags: ["ცხენ", "ბუნებ", "გასეირნებ", "ბავშვ", "ოჯახ", "horse", "nature", "outdoor"] },
-            { id: 27, nameKa: "ქართული ღვინის დეგუსტაცია და ვახშამი მარანში", nameEn: "Wine Tasting & Traditional Dinner Experience", priceValue: 160, price: "160 ₾", cat: "experience", icon: "fa-wine-glass", gender: "male", minAge: 18, maxAge: 99, interests: ["cooking", "relax"], tags: ["ღვინ", "დეგუსტაცი", "ვახშამ", "მამა", "კოლეგა", "კაც", "wine", "dinner", "dad"] },
-            { id: 28, nameKa: "არომათერაპიის და ცხელი ქვების მასაჟის სეანსი", nameEn: "Aromatherapy & Hot Stone Massage Session", priceValue: 130, price: "130 ₾", cat: "experience", icon: "fa-hot-tub-person", gender: "female", minAge: 18, maxAge: 99, interests: ["beauty", "relax"], tags: ["მასაჟ", "სპა", "რელაქს", "დედა", "ქალ", "massage", "spa", "mom"] },
-            { id: 29, nameKa: "კულინარიული მასტერკლასი შეფ-მზარეულთან ერთად", nameEn: "Culinary Cooking Class with a Chef", priceValue: 150, price: "150 ₾", cat: "experience", icon: "fa-utensils", gender: "unisex", minAge: 14, maxAge: 99, interests: ["cooking", "art"], tags: ["კულინარი", "მასტერკლას", "სამზარეულო", "დედა", "მეგობარ", "cooking", "chef"] },
-            { id: 30, nameKa: "კარტინგის რბოლის ვაუჩერი ადრენალინის მოყვარულთათვის", nameEn: "Go-Karting Racing Voucher", priceValue: 80, price: "80 ₾", cat: "experience", icon: "fa-flag-checkered", gender: "male", minAge: 12, maxAge: 70, interests: ["sport", "adventure", "gaming"], tags: ["კარტინგ", "რბოლ", "მეგობარ", "ბიჭ", "karting", "racing", "fun"] },
-            { id: 31, nameKa: "პროფესიონალური ფოტოსესია სტუდიაში ან ბუნებაში", nameEn: "Professional Studio or Outdoor Photoshoot", priceValue: 200, price: "200 ₾", cat: "experience", icon: "fa-camera", gender: "female", minAge: 5, maxAge: 99, interests: ["beauty", "art"], tags: ["ფოტო", "ფოტოსესი", "ოჯახ", "პარტნიორ", "გოგო", "ქალ", "photoshoot", "family"] },
-
-            // --- HOME & DECOR (სახლი & დეკორი - 10 პროდუქტი) ---
-            { id: 32, nameKa: "მთვარის ფორმის 3D სანათი ხის სადგამით", nameEn: "3D Moon Lamp with Wooden Stand", priceValue: 65, price: "65 ₾", cat: "home", icon: "fa-moon", gender: "unisex", minAge: 6, maxAge: 99, interests: ["home", "relax"], tags: ["სანათ", "მთვარ", "დეკორ", "სახლ", "ბავშვ", "lamp", "moon", "decor"] },
-            { id: 33, nameKa: "არომა-დიფუზორი და ეთერზეთების პრემიუმ ნაკრები", nameEn: "Ultrasonic Aroma Diffuser & Essential Oils Set", priceValue: 95, price: "95 ₾", cat: "home", icon: "fa-wind", gender: "female", minAge: 16, maxAge: 99, interests: ["home", "relax", "beauty"], tags: ["სურნელ", "დიფუზორ", "სახლ", "დედა", "რელაქს", "ქალ", "diffuser", "home", "mom"] },
-            { id: 34, nameKa: "ნატურალური სოიოს ცვილის სურნელოვანი სანთლების ნაკრები", nameEn: "Natural Soy Wax Scented Candles Gift Box", priceValue: 70, price: "70 ₾", cat: "home", icon: "fa-fire-flame-curved", gender: "female", minAge: 16, maxAge: 99, interests: ["home", "relax", "beauty"], tags: ["სანთელ", "სურნელ", "დედა", "მეგობარ", "კოლეგა", "გოგო", "candle", "scented", "mom"] },
-            { id: 35, nameKa: "რბილი ნაქსოვი პლედი ცივი საღამოებისთვის", nameEn: "Chunky Knit Cozy Throw Blanket", priceValue: 125, price: "125 ₾", cat: "home", icon: "fa-couch", gender: "female", minAge: 12, maxAge: 99, interests: ["home", "relax"], tags: ["პლედ", "სახლ", "სიმყუდროვ", "დედა", "ბებია", "ქალ", "blanket", "cozy", "home"] },
-            { id: 36, nameKa: "ფრანგული პრესი და არომატული ყავის მარცვლების ნაკრები", nameEn: "French Press & Gourmet Coffee Beans Set", priceValue: 85, price: "85 ₾", cat: "home", icon: "fa-mug-saucer", gender: "unisex", minAge: 16, maxAge: 99, interests: ["cooking", "home"], tags: ["ყავა", "სახლ", "კოლეგა", "მამა", "coffee", "french press"] },
-            { id: 37, nameKa: "ხის სასაჩუქრე ყუთი სამკაულებისა და აქსესუარებისთვის", nameEn: "Handcrafted Wooden Jewelry & Accessories Box", priceValue: 110, price: "110 ₾", cat: "home", icon: "fa-gem", gender: "female", minAge: 16, maxAge: 99, interests: ["beauty", "home"], tags: ["სამკაულ", "ყუთ", "ორგანაიზერ", "დედა", "პარტნიორ", "გოგო", "ქალ", "jewelry", "box", "mom"] },
-            { id: 38, nameKa: "ბამბუკის აბაზანის სპა-თარო წიგნისა და ჭიქის სადგამით", nameEn: "Bamboo Bathtub Caddy Tray", priceValue: 90, price: "90 ₾", cat: "home", icon: "fa-bath", gender: "female", minAge: 18, maxAge: 99, interests: ["relax", "beauty", "home"], tags: ["აბაზან", "რელაქს", "სახლ", "დედა", "ქალ", "bath", "relax"] },
-            { id: 39, nameKa: "ფლორარიუმი — მინის გეომეტრიული ტერარიუმი მცენარეებით", nameEn: "Geometric Glass Terrarium with Succulents", priceValue: 105, price: "105 ₾", cat: "home", icon: "fa-seedling", gender: "unisex", minAge: 12, maxAge: 99, interests: ["home", "art"], tags: ["მცენარ", "ფლორარიუმ", "დეკორ", "ოფის", "კოლეგა", "plant", "terrarium", "decor"] },
-            { id: 40, nameKa: "ვარსკვლავიერი ცის პროექტორი საძინებლისთვის", nameEn: "Starry Sky Galaxy Night Projector", priceValue: 80, price: "80 ₾", cat: "home", icon: "fa-stars", gender: "unisex", minAge: 4, maxAge: 99, interests: ["home", "relax", "science"], tags: ["პროექტორ", "ვარსკვლავ", "ბავშვ", "სანათ", "დეკორ", "projector", "stars", "kid"] },
-            { id: 41, nameKa: "კერამიკის ჩაიდნისა და ჭიქების იაპონური სტილის ნაკრები", nameEn: "Japanese-Style Ceramic Tea Set", priceValue: 135, price: "135 ₾", cat: "home", icon: "fa-teapot", gender: "female", minAge: 16, maxAge: 99, interests: ["cooking", "home", "relax"], tags: ["ჩაი", "ჩაიდან", "კერამიკ", "დედა", "სახლ", "ქალ", "tea", "ceramic", "mom"] },
-
-            // --- HOBBY & CREATIVITY (ჰობი & შემოქმედება - 9 პროდუქტი) ---
-            { id: 42, nameKa: "ნომრებით ხატვის ნაკრები ტილოზე (40x50 სმ)", nameEn: "Paint by Numbers Canvas Kit (40x50 cm)", priceValue: 55, price: "55 ₾", cat: "hobby", icon: "fa-paintbrush", gender: "female", minAge: 9, maxAge: 99, interests: ["art", "relax"], tags: ["ხატვ", "ტილო", "ჰობი", "ბავშვ", "გოგო", "მეგობარ", "painting", "canvas", "hobby"] },
-            { id: 43, nameKa: "სამაგიდო სტრატეგიული თამაში მეგობრებისა და ოჯახისთვის", nameEn: "Strategy Board Game for Family & Friends", priceValue: 115, price: "115 ₾", cat: "hobby", icon: "fa-dice", gender: "unisex", minAge: 8, maxAge: 99, interests: ["gaming"], tags: ["სამაგიდო", "თამაშ", "ოჯახ", "მეგობარ", "ბავშვ", "board game", "family", "friends"] },
-            { id: 44, nameKa: "ხის მექანიკური 3D პაზლი-კონსტრუქტორი", nameEn: "Wooden Mechanical 3D Puzzle Model", priceValue: 85, price: "85 ₾", cat: "hobby", icon: "fa-puzzle-piece", gender: "male", minAge: 10, maxAge: 99, interests: ["science", "gaming", "art"], tags: ["პაზლ", "ასაწყობ", "ხის", "ჰობი", "ბიჭ", "მამა", "puzzle", "3d", "wood"] },
-            { id: 45, nameKa: "აკუსტიკური უკულელე დამწყებთათვის ჩანთით", nameEn: "Acoustic Ukulele Starter Kit with Gig Bag", priceValue: 140, price: "140 ₾", cat: "hobby", icon: "fa-guitar", gender: "unisex", minAge: 8, maxAge: 99, interests: ["music", "art"], tags: ["მუსიკ", "ინსტრუმენტ", "უკულელე", "ბავშვ", "მეგობარ", "music", "ukulele", "instrument"] },
-            { id: 46, nameKa: "სამოგზაურო მსოფლიოს გადასაფხეკი რუკა ტუბუსში", nameEn: "Scratch-Off World Travel Map in Tube", priceValue: 50, price: "50 ₾", cat: "hobby", icon: "fa-map-location-dot", gender: "unisex", minAge: 10, maxAge: 99, interests: ["adventure", "home"], tags: ["მოგზაურ", "რუკა", "მეგობარ", "კოლეგა", "travel", "map"] },
-            { id: 47, nameKa: "მწვადისა და ბარბექიუს უჟანგავი ფოლადის ხელსაწყოების ნაკრები", nameEn: "Stainless Steel BBQ & Grilling Tool Set", priceValue: 130, price: "130 ₾", cat: "hobby", icon: "fa-fire", gender: "male", minAge: 18, maxAge: 99, interests: ["cooking", "adventure"], tags: ["მწვად", "ბარბექიუ", "მამა", "კაც", "მეგობარ", "ბუნებ", "bbq", "grill", "dad"] },
-            { id: 48, nameKa: "ტყავის ყდიანი ბლოკნოტი და კალიგრაფიის კალმის ნაკრები", nameEn: "Leather Journal & Calligraphy Pen Set", priceValue: 75, price: "75 ₾", cat: "hobby", icon: "fa-feather-pointed", gender: "unisex", minAge: 12, maxAge: 99, interests: ["reading", "art"], tags: ["ბლოკნოტ", "კალამ", "წერ", "კოლეგა", "მეგობარ", "journal", "pen", "writing"] },
-            { id: 49, nameKa: "იოგასა და ფიტნესის ეკო-მეგობრული ხალიჩა და ბლოკები", nameEn: "Eco-Friendly Yoga Mat & Blocks Set", priceValue: 95, price: "95 ₾", cat: "hobby", icon: "fa-person-praying", gender: "female", minAge: 12, maxAge: 99, interests: ["sport", "relax"], tags: ["იოგა", "სპორტ", "ფიტნეს", "დედა", "გოგო", "ქალ", "yoga", "fitness", "sport"] },
-            { id: 50, nameKa: "პიკნიკის დაწნული კალათა ჭურჭლით 4 პერსონაზე", nameEn: "Wicker Picnic Basket Set for 4 Persons", priceValue: 175, price: "175 ₾", cat: "hobby", icon: "fa-basket-shopping", gender: "unisex", minAge: 16, maxAge: 99, interests: ["cooking", "adventure"], tags: ["პიკნიკ", "ბუნებ", "ოჯახ", "პარტნიორ", "დედა", "picnic", "nature", "family"] }
+            { id: 1, nameKa: "ჭკვიანი საათი (Smartwatch)", nameEn: "Smart Watch", price: "150 ₾", cat: "tech", icon: "fa-clock", url: "", image: "", descKa: "", descEn: "" },
+            { id: 2, nameKa: "უსადენო ყურსასმენები", nameEn: "Wireless Earbuds", price: "220 ₾", cat: "tech", icon: "fa-headphones", url: "", image: "", descKa: "", descEn: "" },
+            { id: 3, nameKa: "სპა და რელაქსაციის ვაუჩერი", nameEn: "Spa Voucher", price: "180 ₾", cat: "experience", icon: "fa-spa", url: "", image: "", descKa: "", descEn: "" },
+            { id: 4, nameKa: "პარაპლანით ფრენა გუდაურში", nameEn: "Paragliding Gudauri", price: "300 ₾", cat: "experience", icon: "fa-plane", url: "", image: "", descKa: "", descEn: "" }
         ];
 
-        const interestLabels = {
-            ka: {
-                tech: "ტექნიკა", music: "მუსიკა", art: "ხელოვნება", reading: "კითხვა",
-                sport: "სპორტი", beauty: "თავის მოვლა", relax: "რელაქსი", adventure: "თავგადასავალი",
-                home: "სახლი", cooking: "კულინარია", science: "მეცნიერება", toys: "სათამაშო", gaming: "თამაშები"
-            },
-            en: {
-                tech: "Tech", music: "Music", art: "Art", reading: "Reading",
-                sport: "Sport", beauty: "Beauty", relax: "Relax", adventure: "Adventure",
-                home: "Home", cooking: "Cooking", science: "Science", toys: "Toys", gaming: "Gaming"
-            }
-        };
-
-        const genderLabels = {
-            ka: { female: "ქალი / გოგო", male: "კაცი / ბიჭი", unisex: "უნივერსალური" },
-            en: { female: "Female", male: "Male", unisex: "Unisex" }
-        };
-
         let wishlist = [];
+        let userInterests = [];
+        let currentUserSession = null;
 
-        function renderCatalog(filter = currentCategory) {
-            currentCategory = filter;
+        function toggleAddCatalogForm() {
+            const wrapper = document.getElementById('addCatalogFormWrapper');
+            if (wrapper) wrapper.classList.toggle('hidden');
+        }
+
+        function handleAddCatalogItem(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newProdName').value.trim();
+            const catInput = document.getElementById('newProdCat').value;
+            const urlInput = document.getElementById('newProdUrl').value.trim();
+            const priceInput = document.getElementById('newProdPrice').value.trim();
+            const imageInput = document.getElementById('newProdImage').value.trim();
+            const descInput = document.getElementById('newProdDesc').value.trim();
+
+            if (!nameInput) return;
+
+            const newItem = {
+                id: Date.now(),
+                nameKa: nameInput,
+                nameEn: nameInput,
+                price: priceInput || (currentLang === 'ka' ? "ფასი შეთანხმებით" : "Price on request"),
+                cat: catInput,
+                icon: catInput === 'tech' ? "fa-microchip" : "fa-gift",
+                url: urlInput,
+                image: imageInput,
+                descKa: descInput,
+                descEn: descInput
+            };
+
+            catalogItems.push(newItem);
+            document.getElementById('addCatalogItemForm').reset();
+            toggleAddCatalogForm();
+            renderCatalog();
+        }
+
+        function renderCatalog(filter = 'all') {
             const grid = document.getElementById('catalogGrid');
             if(!grid) return;
             grid.innerHTML = '';
-
-            // Update active category button styling
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.getAttribute('data-cat') === filter) {
-                    btn.className = "cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-bold text-brand-gold border border-brand-gold/60 bg-brand-gold/15 transition-all";
-                } else {
-                    btn.className = "cat-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-gray-300 hover:text-white hover:border-brand-accent transition-all";
-                }
-            });
             
             const items = filter === 'all' ? catalogItems : catalogItems.filter(i => i.cat === filter);
             
             items.forEach(item => {
                 const title = currentLang === 'ka' ? item.nameKa : item.nameEn;
+                const desc = currentLang === 'ka' ? (item.descKa || '') : (item.descEn || '');
                 const inWishlist = wishlist.some(w => w.id === item.id);
-                const ageTag = item.cat === 'kids' 
-                    ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-gold/15 text-brand-gold border border-brand-gold/30">${item.minAge}-${item.maxAge} ${currentLang === 'ka' ? 'წელი' : 'y.o.'}</span>` 
+
+                const visualHtml = item.image
+                    ? `<img src="${item.image}" alt="${title}" class="w-full h-32 object-cover rounded-xl mb-3 border border-brand-accent/20" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                       <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-accent/20 hidden items-center justify-center text-brand-gold text-lg sm:text-xl mb-3 sm:mb-4">
+                           <i class="fa-solid ${item.icon}"></i>
+                       </div>`
+                    : `<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-accent/20 flex items-center justify-center text-brand-gold text-lg sm:text-xl mb-3 sm:mb-4">
+                           <i class="fa-solid ${item.icon}"></i>
+                       </div>`;
+
+                const linkHtml = item.url
+                    ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-brand-gold hover:underline mb-2">
+                           <i class="fa-solid fa-arrow-up-right-from-square"></i> ${translations[currentLang]['partner-link-label']}
+                       </a>`
                     : '';
 
-                const gText = genderLabels[currentLang][item.gender] || '';
-                const gBadgeClass = item.gender === 'female' 
-                    ? 'bg-pink-500/15 text-pink-300 border-pink-500/30' 
-                    : item.gender === 'male' 
-                        ? 'bg-blue-500/15 text-blue-300 border-blue-500/30' 
-                        : 'bg-purple-500/15 text-purple-300 border-purple-500/30';
-
-                const intBadges = item.interests.slice(0, 2).map(intKey => 
-                    `<span class="text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-gray-300 border border-white/10">#${interestLabels[currentLang][intKey] || intKey}</span>`
-                ).join('');
+                const descHtml = desc
+                    ? `<p class="text-[11px] text-gray-300 mb-2 leading-relaxed">${desc}</p>`
+                    : '';
                 
                 const card = document.createElement('div');
                 card.className = "glass-panel p-5 sm:p-6 rounded-2xl flex flex-col justify-between hover:border-brand-accent transition-all";
                 card.innerHTML = `
                     <div>
-                        <div class="flex items-center justify-between gap-1 mb-3 sm:mb-4">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-accent/20 flex items-center justify-center text-brand-gold text-lg sm:text-xl shrink-0">
-                                <i class="fa-solid ${item.icon}"></i>
-                            </div>
-                            <div class="flex flex-wrap justify-end gap-1">
-                                <span class="text-[10px] px-2 py-0.5 rounded-full border ${gBadgeClass}">${gText}</span>
-                                ${ageTag}
-                            </div>
-                        </div>
-                        <h4 class="text-sm sm:text-base font-bold text-white mb-1.5 leading-snug">${title}</h4>
-                        <div class="flex flex-wrap gap-1 mb-2.5">${intBadges}</div>
-                        <p class="text-xs sm:text-sm text-brand-gold font-bold mb-4">${item.price}</p>
+                        ${visualHtml}
+                        <h4 class="text-sm sm:text-base font-bold text-white mb-1">${title}</h4>
+                        <p class="text-xs sm:text-sm text-brand-gold font-bold mb-1.5">${item.price}</p>
+                        ${descHtml}
+                        ${linkHtml}
                     </div>
-                    <button onclick="toggleWishlist(${item.id})" class="w-full py-2.5 rounded-xl ${inWishlist ? 'bg-brand-gold text-black' : 'bg-brand-accent text-white hover:bg-brand-accentHover'} font-semibold text-xs transition-all">
+                    <button onclick="toggleWishlist(${item.id})" class="w-full mt-2 py-2.5 rounded-xl ${inWishlist ? 'bg-brand-gold text-black' : 'bg-brand-accent text-white'} font-semibold text-xs transition-all">
                         <i class="fa-solid fa-heart mr-1.5"></i> ${inWishlist ? (currentLang === 'ka' ? 'სიიდან ამოღება' : 'Remove') : (currentLang === 'ka' ? 'სურვილებში დამატება' : 'Add to Wishlist')}
                     </button>
                 `;
@@ -636,25 +655,19 @@
             renderCatalog(category);
         }
 
-        function toggleWishlist(id, fromAI = false) {
+        function toggleWishlist(id) {
             const item = catalogItems.find(i => i.id === id);
-            if (!item) return;
             const index = wishlist.findIndex(w => w.id === id);
             if (index > -1) {
                 wishlist.splice(index, 1);
-                if (fromAI) {
-                    showToast(currentLang === 'ka' ? 'ამოღებულია სურვილების სიიდან' : 'Removed from wishlist');
-                }
             } else {
                 wishlist.push(item);
-                if (fromAI) {
-                    const title = currentLang === 'ka' ? item.nameKa : item.nameEn;
-                    showToast(currentLang === 'ka' ? `✓ "${title}" დაემატა სურვილებში!` : `✓ "${title}" added to wishlist!`);
-                }
             }
             updateWishlistBadge();
-            renderCatalog(currentCategory);
+            renderCatalog();
             renderWishlist();
+            renderProfileWishlist();
+            syncUserDataToSupabase();
         }
 
         function updateWishlistBadge() {
@@ -688,45 +701,118 @@
             });
         }
 
+        function renderProfileWishlist() {
+            const container = document.getElementById('profileWishlistContainer');
+            if (!container) return;
+
+            if (wishlist.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-gray-400 text-center py-2">${translations[currentLang]['wishlist-empty']}</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            wishlist.forEach(item => {
+                const title = currentLang === 'ka' ? item.nameKa : item.nameEn;
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between p-2.5 glass-panel rounded-xl text-xs";
+                div.innerHTML = `
+                    <span class="font-bold text-white">${title} - <span class="text-brand-gold">${item.price}</span></span>
+                    <button onclick="toggleWishlist(${item.id})" class="text-red-400 hover:text-red-600 px-2"><i class="fa-solid fa-trash"></i></button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addUserInterest() {
+            const input = document.getElementById('userInterestInput');
+            if (!input || !input.value.trim()) return;
+            const val = input.value.trim();
+            if (!userInterests.includes(val)) {
+                userInterests.push(val);
+                input.value = '';
+                renderUserInterests();
+                syncUserDataToSupabase();
+            }
+        }
+
+        function removeUserInterest(val) {
+            userInterests = userInterests.filter(i => i !== val);
+            renderUserInterests();
+            syncUserDataToSupabase();
+        }
+
+        function renderUserInterests() {
+            const container = document.getElementById('userInterestsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (userInterests.length === 0) {
+                container.innerHTML = `<span class="text-[11px] text-gray-400">ინტერესები ჯერ არ არის მითითებული.</span>`;
+                return;
+            }
+
+            userInterests.forEach(interest => {
+                const tag = document.createElement('span');
+                tag.className = "px-2.5 py-1 rounded-lg bg-brand-accent/20 border border-brand-accent/40 text-[11px] text-brand-gold flex items-center gap-1.5";
+                tag.innerHTML = `<span>${interest}</span> <button onclick="removeUserInterest('${interest}')" class="hover:text-white">&times;</button>`;
+                container.appendChild(tag);
+            });
+        }
+
+        async function syncUserDataToSupabase() {
+            if (!dbClient || !currentUserSession || !currentUserSession.user) return;
+            try {
+                const userId = currentUserSession.user.id;
+                await dbClient.from('user_profiles').upsert({
+                    id: userId,
+                    email: currentUserSession.user.email,
+                    interests: userInterests, // საჯარო ინტერესები სანტასთვის
+                    wishlist: wishlist.map(w => w.id), // დაფარული სია
+                    updated_at: new Date()
+                });
+            } catch (err) {
+                console.error("Sync error:", err);
+            }
+        }
+
+        async function loadUserDataFromSupabase(userId) {
+            if (!dbClient) return;
+            try {
+                const { data } = await dbClient.from('user_profiles').select('*').eq('id', userId).single();
+                if (data) {
+                    if (data.interests && Array.isArray(data.interests)) {
+                        userInterests = data.interests;
+                    }
+                    if (data.wishlist && Array.isArray(data.wishlist)) {
+                        wishlist = catalogItems.filter(item => data.wishlist.includes(item.id));
+                        updateWishlistBadge();
+                        renderCatalog();
+                        renderWishlist();
+                    }
+                }
+            } catch (err) {
+                console.log("Profile load skipped or table not created yet.");
+            }
+            renderUserInterests();
+            renderProfileWishlist();
+        }
+
         function copyWishlistShareLink() {
             if (wishlist.length === 0) return;
             const ids = wishlist.map(i => i.id).join(',');
             const shareUrl = `${window.location.origin}${window.location.pathname}#wishlist=${ids}`;
 
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(shareUrl).then(() => {
-                    showCopiedFeedback();
-                }).catch(() => fallbackCopyText(shareUrl));
-            } else {
-                fallbackCopyText(shareUrl);
-            }
-        }
-
-        function fallbackCopyText(text) {
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.position = "fixed";
-            textArea.style.left = "-9999px";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showCopiedFeedback();
-            } catch (err) {
-                showToast(text);
-            }
-            document.body.removeChild(textArea);
-        }
-
-        function showCopiedFeedback() {
-            const btnText = document.getElementById('shareBtnText');
-            if(btnText) {
-                btnText.innerText = translations[currentLang]['wishlist-copied'];
-                setTimeout(() => {
-                    btnText.innerText = translations[currentLang]['wishlist-share'];
-                }, 2000);
-            }
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                const btnText = document.getElementById('shareBtnText');
+                if(btnText) {
+                    btnText.innerText = translations[currentLang]['wishlist-copied'];
+                    setTimeout(() => {
+                        btnText.innerText = translations[currentLang]['wishlist-share'];
+                    }, 2000);
+                }
+            }).catch(err => {
+                prompt(currentLang === 'ka' ? 'დააკოპირეთ ბმული:' : 'Copy this link:', shareUrl);
+            });
         }
 
         function loadWishlistFromURL() {
@@ -737,7 +823,7 @@
                     const ids = idsStr.split(',').map(n => parseInt(n));
                     wishlist = catalogItems.filter(item => ids.includes(item.id));
                     updateWishlistBadge();
-                    renderCatalog(currentCategory);
+                    renderCatalog();
                     renderWishlist();
                     openWishlistModal();
                 }
@@ -753,19 +839,20 @@
 
         async function loginWithGoogle() {
             if (!dbClient) {
-                showToast("Supabase client not initialized.");
+                alert("Supabase client not initialized.");
                 return;
             }
             const { data, error } = await dbClient.auth.signInWithOAuth({
                 provider: 'google',
                 options: { redirectTo: window.location.href }
             });
-            if (error) showToast(error.message);
+            if (error) alert(error.message);
         }
 
         async function checkAuthSession() {
             if (!dbClient) return;
             const { data: { session } } = await dbClient.auth.getSession();
+            currentUserSession = session;
             const authContainer = document.getElementById('authContainer');
             const profileView = document.getElementById('userProfileView');
             const headerName = document.getElementById('headerUserName');
@@ -779,6 +866,8 @@
                 if(document.getElementById('profileDisplayName')) document.getElementById('profileDisplayName').innerText = name;
                 if(document.getElementById('profileDisplayEmail')) document.getElementById('profileDisplayEmail').innerText = user.email || '';
                 if(headerName) headerName.innerText = name.split(' ')[0];
+
+                await loadUserDataFromSupabase(user.id);
             } else {
                 if(authContainer) authContainer.classList.remove('hidden');
                 if(profileView) profileView.classList.add('hidden');
@@ -787,16 +876,14 @@
 
         async function logoutUser() {
             if (dbClient) await dbClient.auth.signOut();
+            currentUserSession = null;
+            userInterests = [];
+            wishlist = [];
+            updateWishlistBadge();
+            renderCatalog();
+            renderWishlist();
             checkAuthSession();
             document.getElementById('headerUserName').innerText = currentLang === 'ka' ? 'პროფილი' : 'Profile';
-        }
-
-        function quickAIPrompt(promptText) {
-            const input = document.getElementById('aiInput');
-            if (input) {
-                input.value = promptText;
-                sendAIMessage();
-            }
         }
 
         function sendAIMessage() {
@@ -806,7 +893,7 @@
             
             const userMsg = input.value.trim();
             const youLabel = currentLang === 'ka' ? 'შენ' : 'You';
-            chat.innerHTML += `<div class="p-3 glass-panel rounded-2xl text-white text-right bg-brand-accent/20"><b>${youLabel}:</b> ${escapeHtml(userMsg)}</div>`;
+            chat.innerHTML += `<div class="p-3 glass-panel rounded-2xl text-white text-right bg-brand-accent/20"><b>${youLabel}:</b> ${userMsg}</div>`;
             input.value = '';
             chat.scrollTop = chat.scrollHeight;
 
@@ -822,292 +909,117 @@
                 const typingEl = document.getElementById(typingId);
                 if(typingEl) typingEl.remove();
 
-                const responseHtml = generateAISimulatedResponse(userMsg, currentLang);
+                const responseText = generateAISimulatedResponse(userMsg, currentLang);
                 const aiLabel = translations[currentLang]['ai-assistant'];
-                chat.innerHTML += `<div class="p-3 glass-panel rounded-2xl text-gray-200 space-y-2"><b>✨ ${aiLabel}:</b><br/>${responseHtml}</div>`;
+                chat.innerHTML += `<div class="p-3 glass-panel rounded-2xl text-gray-200 space-y-2"><b>✨ ${aiLabel}:</b><br/>${responseText}</div>`;
                 chat.scrollTop = chat.scrollHeight;
-            }, 700);
+            }, 1000);
         }
 
-        function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, function(m) {
-                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
-            });
-        }
-
-        /**
-         * SMART AI GIFT RECOMMENDER ENGINE
-         * Parses AGE, GENDER, INTERESTS, and BUDGET independently from user prompt
-         * and returns the top matching items from the 50-item catalog.
-         */
         function generateAISimulatedResponse(text, lang) {
             const lowerText = text.toLowerCase();
+            const ageMatch = lowerText.match(/(\d+)\s*(წლის|წლისაა|years?\s*old)/i);
+            const age = ageMatch ? parseInt(ageMatch[1]) : null;
+            const textWithoutAge = ageMatch ? lowerText.replace(ageMatch[0], ' ') : lowerText;
+            const numbers = textWithoutAge.match(/\d+/g);
+            let budget = numbers ? parseInt(numbers[0]) : null;
 
-            // 1. EXTRACT AGE SEPARATELY FROM BUDGET
-            let detectedAge = null;
-            const ageRegex = /(\d{1,2})\s*(?:წლის|წელი|წლიანი|ასაკის|year\s*old|years\s*old|years|year|yo|y\.o\.?)/i;
-            const ageMatch = lowerText.match(ageRegex);
-            if (ageMatch) {
-                detectedAge = parseInt(ageMatch[1], 10);
-            }
+            const isTech = lowerText.includes('ტექნიკ') || lowerText.includes('საათ') || lowerText.includes('ყურსასმენ') || lowerText.includes('გაჯეტ') || lowerText.includes('tech') || lowerText.includes('gadget');
+            const isSpa = lowerText.includes('სპა') || lowerText.includes('რელაქს') || lowerText.includes('მასაჟ') || lowerText.includes('spa') || lowerText.includes('relax');
+            const isExtreme = lowerText.includes('ფრენ') || lowerText.includes('პარაპლან') || lowerText.includes('ექსტრემ') || lowerText.includes('flight') || lowerText.includes('fly');
+            
+            const isMom = lowerText.includes('დედა') || lowerText.includes('mom') || lowerText.includes('mother');
+            const isFriend = lowerText.includes('მეგობარ') || lowerText.includes('friend');
+            const isPartner = lowerText.includes('შეყვარებულ') || lowerText.includes('ცოლ') || lowerText.includes('ქმარ') || lowerText.includes('პარტნიორ');
+            const isChild = age !== null || lowerText.includes('ბავშვ') || lowerText.includes('ნათლობ') || lowerText.includes('kid') || lowerText.includes('child');
 
-            // 2. DETECT CHILD / TEEN CONTEXT
-            const childKeywords = ['ბავშვ', 'შვილ', 'დისშვილ', 'ძმისშვილ', 'პატარა', 'მოზარდ', 'თინეიჯერ', 'kid', 'child', 'children', 'toddler', 'teen', 'teenager'];
-            const hasChildKeyword = childKeywords.some(kw => lowerText.includes(kw));
-            const isChild = hasChildKeyword || (detectedAge !== null && detectedAge <= 14);
-
-            // 3. DETECT GENDER (female | male | null)
-            let detectedGender = null;
-            const femalePatterns = /(?:გოგო|ქალ|დედ|ბები|დას|დაიკო|ცოლ|მეუღლე\s*გოგო|შეყვარებულ\s*გოგო|დისშვილ\s*გოგო|ქალიშვილ|girl|woman|female|mom|mother|sister|wife|girlfriend|grandma|daughter|niece)/i;
-            const malePatterns = /(?:ბიჭ|კაც|მამ|ბაბუ|ძმ|ქმარ|დისშვილ\s*ბიჭ|ვაჟ|boy|man|male|dad|father|brother|husband|boyfriend|grandpa|son|nephew)/i;
-
-            const hasFemale = femalePatterns.test(lowerText);
-            const hasMale = malePatterns.test(lowerText);
-
-            if (hasFemale && !hasMale) {
-                detectedGender = 'female';
-            } else if (hasMale && !hasFemale) {
-                detectedGender = 'male';
-            }
-
-            // 4. EXTRACT BUDGET SEPARATELY (Never confuse age with budget!)
-            let budget = null;
-            let textWithoutAge = lowerText.replace(ageRegex, ' ');
-
-            const budgetExplicitRegex = /(\d+)\s*(?:ლარ|₾|gel|ბიუჯეტ|ფარგლებში|მდე|ად|budget|under|around|max|up to)/i;
-            const budgetPrefixRegex = /(?:ბიუჯეტი|budget|under|max|around)\s*[:\-]?\s*(\d+)/i;
-
-            const explicitMatch = textWithoutAge.match(budgetExplicitRegex);
-            const prefixMatch = textWithoutAge.match(budgetPrefixRegex);
-
-            if (explicitMatch) {
-                budget = parseInt(explicitMatch[1], 10);
-            } else if (prefixMatch) {
-                budget = parseInt(prefixMatch[1], 10);
-            } else {
-                const remainingNumbers = textWithoutAge.match(/\d+/g);
-                if (remainingNumbers) {
-                    const plausibleBudgets = remainingNumbers.map(n => parseInt(n, 10)).filter(n => n >= 25);
-                    if (plausibleBudgets.length > 0) {
-                        budget = plausibleBudgets[0];
-                    }
-                }
-            }
-
-            // 5. DETECT USER INTERESTS (Maps Georgian & English keywords to catalog `interests`)
-            const interestKeywordMap = {
-                tech: /ტექნიკ|გაჯეტ|საათ|ყურსასმენ|კლავიატურ|დინამიკ|პროექტორ|ელექტრონ|tech|gadget|watch|audio|speaker|electronic/,
-                music: /მუსიკ|სიმღერ|უკულელე|გიტარ|ინსტრუმენტ|ყურსასმენ|დინამიკ|music|song|ukulele|guitar|instrument|audio/,
-                art: /ხატვ|ხელოვნებ|კერამიკ|ძერწვ|საღებავ|მოლბერტ|ფოტო|კალიგრაფ|შემოქმედ|art|paint|draw|pottery|photo|craft|creative/,
-                reading: /წიგნ|კითხვ|ლიტერატურ|ბლოკნოტ|წერ|book|read|reading|literature|journal|write/,
-                sport: /სპორტ|ფიტნეს|იოგა|ვარჯიშ|ველოსიპედ|სკუტერ|რბოლ|კარტინგ|sport|fitness|yoga|workout|scooter|racing/,
-                beauty: /თავის მოვლ|სილამაზ|სამკაულ|სპა|მასაჟ|სურნელ|beauty|spa|jewelry|skincare|massage/,
-                relax: /რელაქს|დასვენებ|სპა|მასაჟ|სანთელ|პლედ|აბაზან|მშვიდ|relax|rest|spa|massage|cozy|candle/,
-                adventure: /მოგზაურ|თავგადასავალ|ფრენ|პარაპლან|ცხენ|ლაშქრობ|ბუნებ|რუკა|ექსტრემ|travel|adventure|fly|paragliding|horse|nature|map/,
-                home: /სახლ|დეკორ|ინტერიერ|სანათ|მცენარ|ოთახ|სიმყუდროვ|home|decor|interior|lamp|plant|room/,
-                cooking: /კულინარი|სამზარეულო|მზარეულ|ყავა|ჩაი|ღვინ|მწვად|ბარბექიუ|პიკნიკ|cook|kitchen|chef|coffee|tea|wine|bbq|picnic/,
-                science: /მეცნიერ|კოსმოს|პლანეტ|ტელესკოპ|ქიმი|ექსპერიმენტ|ასტრონომ|გეოგრაფ|პაზლ|ლოგიკ|science|space|planet|telescope|chemistry|experiment|logic/,
-                toys: /სათამაშო|კონსტრუქტორ|რობოტ|კარავ|toy|toys|blocks|robot|play/,
-                gaming: /გეიმ|თამაშ|სამაგიდო|ჭადრაკ|კლავიატურ|კონსოლ|game|gaming|board game|chess|keyboard/
-            };
-
-            const detectedInterests = [];
-            for (const [interestKey, regex] of Object.entries(interestKeywordMap)) {
-                if (regex.test(lowerText)) {
-                    detectedInterests.push(interestKey);
-                }
-            }
-
-            // Detect persona cues for extra relevance
-            const isMom = /დედ|ბები|mom|mother|grandma/.test(lowerText);
-            const isDad = /მამ|ბაბუ|dad|father|grandpa/.test(lowerText);
-            const isPartner = /შეყვარებულ|ცოლ|ქმარ|პარტნიორ|მეუღლ|girlfriend|boyfriend|wife|husband|partner/.test(lowerText);
-            const isFriend = /მეგობარ|დაქალ|ძმაკაც|friend|bestie/.test(lowerText);
-            const isColleague = /კოლეგ|თანამშრომელ|უფროს|colleague|coworker|boss/.test(lowerText);
-
-            // 6. FILTER & SCORE CATALOG ITEMS
-            const filterItems = (strictBudget) => {
-                return catalogItems.filter(item => {
-                    // Budget filter (allow +15 GEL tolerance only on fallback pass)
-                    if (budget !== null) {
-                        const maxAllowed = strictBudget ? budget : budget + 15;
-                        if (item.priceValue > maxAllowed) return false;
-                    }
-
-                    // Gender filter: exclude opposite-gender-only items
-                    if (detectedGender === 'female' && item.gender === 'male') return false;
-                    if (detectedGender === 'male' && item.gender === 'female') return false;
-
-                    // Age & Child filter
-                    if (isChild) {
-                        const effectiveAge = detectedAge !== null ? detectedAge : 7;
-                        const ageFits = effectiveAge >= item.minAge && effectiveAge <= item.maxAge;
-                        const isKidAppropriate = item.cat === 'kids' || item.interests.includes('toys') || item.tags.includes('ბავშვ') || item.tags.includes('kid');
-                        return ageFits && isKidAppropriate;
-                    } else if (detectedAge !== null) {
-                        // Teen or adult with specific age
-                        if (detectedAge < item.minAge || detectedAge > item.maxAge) return false;
-                        if (detectedAge >= 16 && item.cat === 'kids' && item.maxAge <= 14) return false;
-                    } else {
-                        // General adult: exclude young-kid toys
-                        if (item.cat === 'kids' && item.maxAge <= 14) return false;
-                    }
-
-                    return true;
-                });
-            };
-
-            let candidates = filterItems(true);
-            if (candidates.length === 0 && budget !== null) {
-                candidates = filterItems(false);
-            }
-
-            // Score candidates based on gender match, interest overlap, persona & tags
-            const scored = candidates.map(item => {
-                let score = 0;
-
-                // Gender specificity bonus
-                if (detectedGender && item.gender === detectedGender) score += 10;
-                else if (detectedGender && item.gender === 'unisex') score += 4;
-
-                // Interest overlap bonus (strongest signal when user mentions hobbies/interests)
-                let matchedInterestsCount = 0;
-                detectedInterests.forEach(intKey => {
-                    if (item.interests.includes(intKey)) {
-                        score += 14;
-                        matchedInterestsCount++;
-                    }
-                });
-
-                // Child age bonus
-                if (isChild) {
-                    if (item.cat === 'kids') score += 10;
-                    if (detectedAge !== null && detectedAge >= item.minAge && detectedAge <= item.maxAge) score += 6;
-                }
-
-                // Persona bonuses
-                if (isMom && (item.tags.includes('დედა') || item.tags.includes('mom') || item.cat === 'experience' || item.cat === 'home')) score += 6;
-                if (isDad && (item.tags.includes('მამა') || item.tags.includes('dad') || item.cat === 'tech' || item.cat === 'hobby')) score += 6;
-                if (isPartner && (item.tags.includes('პარტნიორ') || item.tags.includes('date') || item.cat === 'experience' || item.cat === 'home')) score += 6;
-                if (isFriend && (item.tags.includes('მეგობარ') || item.tags.includes('friends') || item.cat === 'tech' || item.cat === 'hobby')) score += 6;
-                if (isColleague && (item.tags.includes('კოლეგა') || item.tags.includes('colleague') || item.cat === 'home' || item.cat === 'tech')) score += 6;
-
-                // Direct keyword tag matches
-                item.tags.forEach(tag => {
-                    if (lowerText.includes(tag)) score += 5;
-                });
-
-                // Small random tie-breaker so repeated queries feel fresh
-                score += Math.random() * 2;
-                return { item, score, matchedInterestsCount };
-            });
-
-            scored.sort((a, b) => b.score - a.score);
-            const selected = scored.slice(0, 4).map(s => s.item);
-
-            // Handle case when no items match criteria
-            if (selected.length === 0) {
-                const minPrice = isChild ? 55 : 50;
-                if (lang === 'ka') {
-                    return `სამწუხაროდ, მითითებული პარამეტრებით (ბიუჯეტი: <b>${budget || minPrice} ₾</b>) კატალოგში შესაბამისი საჩუქარი ვერ მოიძებნა. კატალოგში ფასები იწყება <b>${minPrice} ₾-დან</b> — სცადე ოდნავ გაზრდილი ბიუჯეტის მითითება! 💡`;
-                } else {
-                    return `Unfortunately, no matching gifts were found for those criteria (Budget: <b>${budget || minPrice} GEL</b>). Gifts start from <b>${minPrice} GEL</b> — try specifying a slightly higher budget! 💡`;
-                }
-            }
-
-            // Build formatted HTML response with direct "Add to Wishlist" buttons and matched tags
             if (lang === 'ka') {
-                let criteriaParts = [];
+                let catalogRecs = [];
+                let freeIdeas = [];
+
                 if (isChild) {
-                    const genderWord = detectedGender === 'female' ? 'გოგონასთვის' : detectedGender === 'male' ? 'ბიჭისთვის' : 'ბავშვისთვის';
-                    criteriaParts.push(detectedAge !== null ? `<b>${detectedAge} წლის ${genderWord}</b>` : `<b>${genderWord}</b>`);
+                    if (age !== null && age <= 9) {
+                        freeIdeas.push("• <b>ინტერაქტიული სამეცნიერო ან ხატვის ნაკრები</b> — ახალი იდეა ბავშვის შემოქმედებისთვის");
+                        freeIdeas.push("• <b>საბავშვო ილუსტრირებული წიგნების კრებული ან კონსტრუქტორი</b> — დამატებითი იდეა კატალოგის გარეთ");
+                    } else {
+                        freeIdeas.push("• <b>სამაგიდო თამაში ან 3D კონსტრუქტორი</b> — დამატებითი იდეა კატალოგის მიღმა");
+                        freeIdeas.push("• <b>სპორტული ინვენტარი ან სასაჩუქრე ბარათი</b> — თავისუფალი იდეა ასაკის მიხედვით");
+                    }
                 } else {
-                    if (isMom) criteriaParts.push(`<b>დედისთვის</b>`);
-                    else if (isDad) criteriaParts.push(`<b>მამისთვის</b>`);
-                    else if (isPartner) criteriaParts.push(`<b>საყვარელი ადამიანისთვის</b>`);
-                    else if (isFriend) criteriaParts.push(`<b>მეგობრისთვის</b>`);
-                    else if (isColleague) criteriaParts.push(`<b>კოლეგისთვის</b>`);
-                    else if (detectedGender === 'female') criteriaParts.push(`<b>ქალბატონისთვის / გოგოსთვის</b>`);
-                    else if (detectedGender === 'male') criteriaParts.push(`<b>მამაკაცისთვის / ბიჭისთვის</b>`);
-                    else criteriaParts.push(`<b>შენი მოთხოვნის შესაბამისად</b>`);
+                    if (budget && budget <= 160) {
+                        catalogRecs.push("• <b>ჭკვიანი საათი (Smartwatch)</b> — 150 ₾ (კატალოგიდან)");
+                        freeIdeas.push("• <b>პერსონალიზებული წიგნი ან ყავის/ჩაის სასაჩუქრე ნაკრები</b> — დამატებითი იდეა");
+                    } else if (budget && budget <= 250) {
+                        catalogRecs.push("• <b>უსადენო ყურსასმენები</b> — 220 ₾ (კატალოგიდან)");
+                        catalogRecs.push("• <b>სპა და რელაქსაციის ვაუჩერი</b> — 180 ₾ (კატალოგიდან)");
+                        freeIdeas.push("• <b>მასტერკლასის ვაუჩერი (კულინარია ან კერამიკა)</b> — დამატებითი იდეა");
+                    } else if (budget && budget > 250) {
+                        catalogRecs.push("• <b>პარაპლანით ფრენა გუდაურში</b> — 300 ₾ (კატალოგიდან)");
+                        freeIdeas.push("• <b>უქმეების მოგზაურობის პაკეტი ან ბუტიკ-სასტუმროს ვაუჩერი</b> — დამატებითი იდეა");
+                    }
+
+                    if (catalogRecs.length === 0 && freeIdeas.length === 0) {
+                        if (isTech) {
+                            catalogRecs.push("• <b>ჭკვიანი საათი (Smartwatch)</b> — 150 ₾ (კატალოგიდან)");
+                            catalogRecs.push("• <b>უსადენო ყურსასმენები</b> — 220 ₾ (კატალოგიდან)");
+                            freeIdeas.push("• <b>სამაგიდო ლამპა უსადენო დამტენით ან პორტატული პროექტორი</b> — დამატებითი იდეა");
+                        } else if (isSpa || isMom) {
+                            catalogRecs.push("• <b>სპა და რელაქსაციის ვაუჩერი</b> — 180 ₾ (კატალოგიდან)");
+                            freeIdeas.push("• <b>არომათერაპიის ნაკრები ან სასაჩუქრე სერტიფიკატი საყვარელ მაღაზიაში</b> — დამატებითი იდეა");
+                        } else if (isExtreme) {
+                            catalogRecs.push("• <b>პარაპლანით ფრენა გუდაურში</b> — 300 ₾ (კატალოგიდან)");
+                            freeIdeas.push("• <b>კარტინგის ან საცხენოსნო ტურის ვაუჩერი</b> — დამატებითი იდეა");
+                        } else {
+                            catalogRecs.push("• <b>უსადენო ყურსასმენები</b> — 220 ₾ (კატალოგიდან)");
+                            freeIdeas.push("• <b>ინდივიდუალური სასაჩუქრე ბოქსი (წიგნი, არომატული სანთელი, გემრიელობები)</b> — დამატებითი იდეა");
+                        }
+                    }
                 }
 
-                if (detectedInterests.length > 0) {
-                    const intNames = detectedInterests.map(k => interestLabels.ka[k]).join(', ');
-                    criteriaParts.push(`ინტერესები: <b>${intNames}</b>`);
-                }
-                if (budget !== null) {
-                    criteriaParts.push(`ბიუჯეტი: <b>${budget} ₾-მდე</b>`);
-                }
-
-                const itemsHtml = selected.map(item => {
-                    const itemInts = item.interests.map(k => `#${interestLabels.ka[k]}`).join(' ');
-                    return `
-                    <div class="p-2.5 rounded-xl bg-white/5 border border-brand-accent/25 flex items-center justify-between gap-2 my-1.5">
-                        <div>
-                            <div class="font-bold text-white text-xs">${item.nameKa}</div>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <span class="text-brand-gold font-bold text-[11px]">${item.price}</span>
-                                <span class="text-[10px] text-gray-400">${itemInts}</span>
-                            </div>
-                        </div>
-                        <button onclick="toggleWishlist(${item.id}, true)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-[10px] font-semibold transition-all">
-                            <i class="fa-solid fa-heart mr-1"></i>დამატება
-                        </button>
-                    </div>`;
-                }).join('');
-
-                const budgetHint = budget === null 
-                    ? `<br/><span class="text-[11px] text-gray-400">💡 შეგიძლია დააკონკრეტო სქესი, ინტერესი ან ბიუჯეტი (მაგ. „120 ლარამდე“) უფრო ზუსტი შერჩევისთვის!</span>` 
-                    : "";
-
-                return `სიამოვნებით! (${criteriaParts.join(' • ')}) კატალოგიდან შევარჩიე ყველაზე შესაფერისი საჩუქრები:<div class="mt-2">${itemsHtml}</div>${budgetHint}`;
+                let targetPerson = isChild && age !== null ? `${age} წლის ბავშვისთვის` : isMom ? "დედისთვის" : isFriend ? "მეგობრისთვის" : isPartner ? "საყვარელი ადამიანისთვის" : "აღნიშნული მოთხოვნისთვის";
+                let interestNote = userInterests.length > 0 ? `<br/><small class="text-brand-gold">გათვალისწინებულია შენი შენახული ინტერესებიც: ${userInterests.join(', ')}</small>` : '';
+                const combined = [...catalogRecs, ...freeIdeas];
+                return `შესანიშნავი მოთხოვნაა! ${targetPerson} შევარჩიე როგორც კატალოგის ვარიანტები, ისე თავისუფალი იდეები:<br/><br/>${combined.join('<br/>')}${interestNote}<br/><br/>კატალოგში არსებული ნივთები შეგიძლია დაამატო სურვილების სიაში, ხოლო დამატებითი იდეები თავად მოვიფიქრე! 🎁`;
             } else {
-                let criteriaParts = [];
+                let catalogRecs = [];
+                let freeIdeas = [];
+
                 if (isChild) {
-                    const genderWord = detectedGender === 'female' ? 'girl' : detectedGender === 'male' ? 'boy' : 'child';
-                    criteriaParts.push(detectedAge !== null ? `for a <b>${detectedAge}-year-old ${genderWord}</b>` : `for a <b>${genderWord}</b>`);
+                    freeIdeas.push("• <b>Interactive Science/Art Kit or Age-Appropriate Board Game</b> — Extra AI idea beyond catalog");
+                    freeIdeas.push("• <b>Illustrated Storybooks or Building Set</b> — Extra AI idea");
                 } else {
-                    if (isMom) criteriaParts.push(`for <b>Mom</b>`);
-                    else if (isDad) criteriaParts.push(`for <b>Dad</b>`);
-                    else if (isPartner) criteriaParts.push(`for your <b>partner</b>`);
-                    else if (isFriend) criteriaParts.push(`for a <b>friend</b>`);
-                    else if (isColleague) criteriaParts.push(`for a <b>colleague</b>`);
-                    else if (detectedGender === 'female') criteriaParts.push(`for <b>her</b>`);
-                    else if (detectedGender === 'male') criteriaParts.push(`for <b>him</b>`);
-                    else criteriaParts.push(`based on your request`);
+                    if (budget && budget <= 160) {
+                        catalogRecs.push("• <b>Smart Watch</b> — 150 ₾ (From catalog)");
+                        freeIdeas.push("• <b>Curated Book or Specialty Coffee/Tea Box</b> — Extra AI idea");
+                    } else if (budget && budget <= 250) {
+                        catalogRecs.push("• <b>Wireless Earbuds</b> — 220 ₾ (From catalog)");
+                        catalogRecs.push("• <b>Spa Voucher</b> — 180 ₾ (From catalog)");
+                        freeIdeas.push("• <b>Pottery or Cooking Workshop Voucher</b> — Extra AI idea");
+                    } else if (budget && budget > 250) {
+                        catalogRecs.push("• <b>Paragliding Gudauri</b> — 300 ₾ (From catalog)");
+                        freeIdeas.push("• <b>Weekend Getaway or Boutique Hotel Voucher</b> — Extra AI idea");
+                    }
+
+                    if (catalogRecs.length === 0 && freeIdeas.length === 0) {
+                        if (isTech) {
+                            catalogRecs.push("• <b>Smart Watch</b> — 150 ₾ (From catalog)");
+                            catalogRecs.push("• <b>Wireless Earbuds</b> — 220 ₾ (From catalog)");
+                            freeIdeas.push("• <b>Smart Desk Lamp with Wireless Charger</b> — Extra AI idea");
+                        } else if (isSpa || isMom) {
+                            catalogRecs.push("• <b>Spa & Relaxation Voucher</b> — 180 ₾ (From catalog)");
+                            freeIdeas.push("• <b>Aromatherapy Gift Set or Store Gift Card</b> — Extra AI idea");
+                        } else if (isExtreme) {
+                            catalogRecs.push("• <b>Paragliding in Gudauri</b> — 300 ₾ (From catalog)");
+                            freeIdeas.push("• <b>Karting or Nature Trail Experience</b> — Extra AI idea");
+                        } else {
+                            catalogRecs.push("• <b>Wireless Earbuds</b> — 220 ₾ (From catalog)");
+                            freeIdeas.push("• <b>Custom Gift Box (Book, Candle, Treats)</b> — Extra AI idea");
+                        }
+                    }
                 }
 
-                if (detectedInterests.length > 0) {
-                    const intNames = detectedInterests.map(k => interestLabels.en[k]).join(', ');
-                    criteriaParts.push(`Interests: <b>${intNames}</b>`);
-                }
-                if (budget !== null) {
-                    criteriaParts.push(`Budget: <b>up to ${budget} GEL</b>`);
-                }
-
-                const itemsHtml = selected.map(item => {
-                    const itemInts = item.interests.map(k => `#${interestLabels.en[k]}`).join(' ');
-                    return `
-                    <div class="p-2.5 rounded-xl bg-white/5 border border-brand-accent/25 flex items-center justify-between gap-2 my-1.5">
-                        <div>
-                            <div class="font-bold text-white text-xs">${item.nameEn}</div>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <span class="text-brand-gold font-bold text-[11px]">${item.price}</span>
-                                <span class="text-[10px] text-gray-400">${itemInts}</span>
-                            </div>
-                        </div>
-                        <button onclick="toggleWishlist(${item.id}, true)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-[10px] font-semibold transition-all">
-                            <i class="fa-solid fa-heart mr-1"></i>Add
-                        </button>
-                    </div>`;
-                }).join('');
-
-                const budgetHint = budget === null 
-                    ? `<br/><span class="text-[11px] text-gray-400">💡 Mention gender, interests, or budget (e.g. "under 120 GEL") to narrow down results even further!</span>` 
-                    : "";
-
-                return `Here are the best gift matches (${criteriaParts.join(' • ')}) from our catalog:<div class="mt-2">${itemsHtml}</div>${budgetHint}`;
+                const combined = [...catalogRecs, ...freeIdeas];
+                return `Great choice! Here are recommendations from both the catalog and my own ideas:<br/><br/>${combined.join('<br/>')}<br/><br/>You can add catalog items to your wishlist or explore the extra ideas I suggested! 🎁`;
             }
         }
 
@@ -1148,7 +1060,7 @@
                 });
 
                 if (names.length < 2) {
-                    showToast(currentLang === 'ka' ? 'სანტების გასანაწილებლად საჭიროა სულ მცირე 2 სრულყოფილი მონაწილე!' : 'At least 2 participants with name and email required!');
+                    alert(currentLang === 'ka' ? 'სანტების გასანაწილებლად საჭიროა სულ მცირე 2 სრულყოფილი მონაწილე!' : 'At least 2 participants with name and email required!');
                     return;
                 }
 
@@ -1163,6 +1075,7 @@
                     giver: giver,
                     giverEmail: emails[idx],
                     target: names[receiverIndices[idx]],
+                    targetEmail: emails[receiverIndices[idx]],
                     targetWishlist: wishlists[receiverIndices[idx]] || '#'
                 }));
 
@@ -1188,22 +1101,46 @@
                 card.className = "glass-panel p-4 rounded-2xl border border-brand-accent/30 space-y-3";
                 card.innerHTML = `
                     <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-sm"><i class="fa-solid fa-user text-brand-gold mr-2"></i>${escapeHtml(m.giver)}</span>
-                        <span class="text-[10px] text-gray-400">${escapeHtml(m.giverEmail)}</span>
+                        <span class="font-bold text-white text-sm"><i class="fa-solid fa-user text-brand-gold mr-2"></i>${m.giver}</span>
+                        <span class="text-[10px] text-gray-400">${m.giverEmail}</span>
                     </div>
-                    <div id="target-box-${idx}" class="p-3 glass-panel-gold rounded-xl text-center hidden">
+                    <div id="target-box-${idx}" class="p-3 glass-panel-gold rounded-xl text-center hidden space-y-2">
                         <span class="text-xs text-gray-400 block">${currentLang === 'ka' ? 'შენი სანტას სამიზნეა:' : 'Your target is:'}</span>
-                        <span class="font-extrabold text-brand-gold text-base block mt-1">${escapeHtml(m.target)}</span>
-                        ${m.targetWishlist !== '#' ? `<a href="${escapeHtml(m.targetWishlist)}" target="_blank" class="inline-block mt-2 text-xs text-brand-accent hover:underline"><i class="fa-solid fa-heart mr-1"></i>${currentLang === 'ka' ? 'სურვილების სიის ნახვა' : 'View Wishlist'}</a>` : ''}
+                        <span class="font-extrabold text-brand-gold text-base block">${m.target}</span>
+                        
+                        <!-- საჯარო ინტერესების ჩვენება სანტასთვის -->
+                        <div class="text-xs text-gray-300 bg-brand-card/50 p-2 rounded-lg text-left">
+                            <b class="text-brand-gold">${currentLang === 'ka' ? 'ინტერესები:' : 'Interests:'}</b> <span id="target-interests-${idx}">იტვირთება...</span>
+                        </div>
+
+                        ${m.targetWishlist !== '#' ? `<a href="${m.targetWishlist}" target="_blank" class="inline-block text-xs text-brand-accent hover:underline"><i class="fa-solid fa-heart mr-1"></i>${currentLang === 'ka' ? 'სურვილების სიის ნახვა' : 'View Wishlist'}</a>` : ''}
                     </div>
                     <button onclick="toggleRevealTarget(${idx})" class="w-full py-2 rounded-xl bg-brand-accent/20 border border-brand-accent/40 text-xs text-white hover:bg-brand-accent transition-all">
                         👁️ ${currentLang === 'ka' ? 'ვინაობის სანახავად დააჭირეთ' : 'Click to Reveal Identity'}
                     </button>
                 `;
                 container.appendChild(card);
+                
+                loadTargetInterests(m.targetEmail, idx);
             });
 
             document.getElementById('santaResults').classList.remove('hidden');
+        }
+
+        async function loadTargetInterests(email, idx) {
+            if (!dbClient) return;
+            try {
+                const { data } = await dbClient.from('user_profiles').select('interests').eq('email', email).single();
+                const el = document.getElementById(`target-interests-${idx}`);
+                if (el && data && data.interests && data.interests.length > 0) {
+                    el.innerText = data.interests.join(', ');
+                } else if (el) {
+                    el.innerText = currentLang === 'ka' ? 'მითითებული არ არის' : 'Not specified';
+                }
+            } catch (e) {
+                const el = document.getElementById(`target-interests-${idx}`);
+                if (el) el.innerText = currentLang === 'ka' ? 'მითითებული არ არის' : 'Not specified';
+            }
         }
 
         function toggleRevealTarget(idx) {
@@ -1212,7 +1149,7 @@
         }
 
         window.onload = function() {
-            renderCatalog('all');
+            renderCatalog();
             loadWishlistFromURL();
             checkAuthSession();
             const container = document.getElementById('starsContainer');
@@ -1231,3 +1168,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
